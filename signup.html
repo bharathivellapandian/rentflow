@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a RentFlow account</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: #101820;
+      color: #edf4f7;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 28px;
+      background: #18232d;
+      border: 1px solid #2c3b46;
+      border-radius: 16px;
+    }
+
+    h1 { margin-top: 0; }
+    label { display: block; margin: 16px 0 6px; }
+    input, select, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #40515d;
+      border-radius: 8px;
+      font: inherit;
+    }
+    input, select {
+      background: #202e39;
+      color: #edf4f7;
+    }
+    button {
+      margin-top: 20px;
+      background: #167d69;
+      color: white;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { margin-top: 16px; }
+    .success { color: #74dfb7; }
+    .error { color: #ff9191; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Create an account</h1>
+    <p>Enter your details to join RentFlow.</p>
+
+    <form id="signupForm">
+      <label for="firstName">First name</label>
+      <input id="firstName" name="firstName" autocomplete="given-name" required>
+
+      <label for="lastName">Last name</label>
+      <input id="lastName" name="lastName" autocomplete="family-name" required>
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <!--contact number addition -->
+      <label for="phone">Contact number</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+
+      <label for="role">Account type</label>
+      <select id="role" name="role" required>
+        <option value="TENANT">Tenant</option>
+        <option value="OWNER">Property owner</option>
+      </select>
+<!-- aadhar card for tenantes only -->
+<div id="tenantAadhaarField">
+  <label for="aadhaar">Aadhaar number</label>
+  <input id="aadhaar" name="aadhaar" type="password"
+         inputmode="numeric" autocomplete="off" maxlength="14" required>
+  <small>Required for tenant accounts.</small>
+</div>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+             minlength="12" maxlength="72" required>
+
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" name="confirmPassword" type="password"
+             minlength="12" maxlength="72" required>
+
+      <button id="submitButton" type="submit">Create account</button>
+      
+    </form>
+    <p id="message" role="status"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
+const roleField = document.getElementById("role");
+const tenantAadhaarField = document.getElementById("tenantAadhaarField");
+const aadhaarInput = document.getElementById("aadhaar");
+
+function updateAadhaarVisibility() {
+  const tenantSelected = roleField.value === "TENANT";
+
+  tenantAadhaarField.hidden = !tenantSelected;
+  aadhaarInput.required = tenantSelected;
+
+  if (!tenantSelected) {
+    aadhaarInput.value = "";
+  }
+}
+
+roleField.addEventListener("change", updateAadhaarVisibility);
+updateAadhaarVisibility();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+      message.className = "";
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const role = document.getElementById("role").value;
+      /*sending phone number and Aadhar number if applicable to backend */
+      const phone = document.getElementById("phone").value.trim();
+const aadhaar = document.getElementById("aadhaar").value.replace(/[\s-]/g, "");
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        message.textContent = "The passwords do not match.";
+        message.className = "error";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Creating account…";
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/auth/register",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              firstName,
+              lastName,
+              email,
+              role,
+              phone,
+              password,
+               ...(role === "TENANT" ? { aadhaar } : {}),  // addition of aadhar field for tenantes //
+            })
+          }
+        );
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not create the account.");
+        }
+
+        form.hidden = true;
+document.querySelector("main h1").textContent =
+  "Account successfully created";
+document.querySelector("main > p").hidden = true;
+message.textContent = "Go back to the welcome page to log in.";
+message.className = "success";
+
+        setTimeout(() => {
+          if (window.opener && !window.opener.closed) {
+            window.opener.focus();
+          }
+          window.close();
+        }, 10000);
+      } catch (error) {
+        message.textContent =
+          error instanceof Error
+            ? error.message
+            : "Could not connect to the server.";
+        message.className = "error";
+        submitButton.disabled = false;
+        submitButton.textContent = "Create account";
+      }
+    });
+  </script>
+</body>
+</html>

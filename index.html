@@ -3,35 +3,689 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RentFlow — Property Management</title>
 <style>
+  
 :root{color-scheme:light dark;--bg:light-dark(#f5f7fa,#101820);--surface:light-dark(#fff,#18232d);--surface2:light-dark(#f8fafc,#202e39);--text:light-dark(#172b3a,#edf4f7);--muted:light-dark(#728190,#9aabb8);--line:light-dark(#e6ebef,#2c3b46);--green:light-dark(#157d69,#4bd0ac);--greenbg:light-dark(#e5f6f0,#173b35);--blue:light-dark(#4678d4,#83a9ff);--orange:light-dark(#bd7b24,#f0bd6c);--red:light-dark(#c45151,#ff9191)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}.app{min-height:100vh;background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 11px;font-size:19px;font-weight:800;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:#167d69;color:white;display:grid;place-items:center;font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px;font-weight:700}.navlabel{padding:0 13px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px;margin:2px 0 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;text-align:left;width:100%;font-weight:600}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:var(--greenbg);color:var(--green)}.count{margin-left:auto;background:light-dark(#fce9d9,#503927);color:var(--orange);border-radius:6px;padding:2px 7px;font-size:11px}.sidebottom{margin-top:auto}.help{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:15px}.help strong{display:block;margin-bottom:5px}.help p{color:var(--muted);font-size:12px;line-height:1.5}.help button{background:var(--surface);border:1px solid var(--line);padding:8px 10px;border-radius:8px;color:var(--text);width:100%}.main{min-width:0}.topbar{height:76px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:20px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text)}.topright{display:flex;align-items:center;gap:13px}.search{position:relative}.search input{width:220px;padding:10px 12px 10px 34px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;color:var(--text);outline:none}.search span{position:absolute;left:11px;top:8px;color:var(--muted)}.iconbtn{width:37px;height:37px;border:1px solid var(--line);background:var(--surface);border-radius:10px;color:var(--text);position:relative}.dot{width:7px;height:7px;background:#e28d55;border-radius:50%;position:absolute;right:8px;top:7px}.avatar{width:36px;height:36px;border-radius:50%;background:#d6e9e4;color:#176957;display:grid;place-items:center;font-weight:800}.content{padding:29px 34px 40px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:23px}.heading h1{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}.heading p{margin:0;color:var(--muted)}.actions{display:flex;gap:10px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 14px;color:var(--text);font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:#167d69;border-color:#167d69;color:#fff}.btn:hover{filter:brightness(.97)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}.staticon{width:34px;height:34px;border-radius:10px;background:var(--greenbg);display:grid;place-items:center;color:var(--green);font-size:17px}.statnum{font-size:27px;font-weight:800;letter-spacing:-1px;margin:13px 0 7px}.trend{font-size:11px;color:var(--green);font-weight:700}.trend span{color:var(--muted);font-weight:500}.gridmain{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;margin-bottom:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.panelhead{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.panelhead h2{font-size:15px;margin:0}.panelhead p{color:var(--muted);font-size:11px;margin:5px 0 0}.plainlink{border:0;background:none;color:var(--green);font-weight:700;font-size:12px}.chartarea{padding:17px 20px 12px}.charttop{display:flex;align-items:center;justify-content:space-between}.charttotal{font-size:23px;font-weight:800}.charttotal small{font-size:11px;color:var(--green);margin-left:8px}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#167d69}.legend .second{background:#9bcfc1}.bars{height:145px;display:flex;align-items:end;gap:5%;padding:15px 0 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 36px,transparent 37px)}.barpair{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:5px;position:relative}.bar{width:36%;max-width:22px;border-radius:5px 5px 0 0;background:#167d69}.bar.pale{background:#a6d8ca}.months{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:10px 1px}.rent-summary{padding:0 20px 18px;display:flex;justify-content:space-between;gap:10px}.rent-summary div{font-size:11px;color:var(--muted)}.rent-summary b{display:block;color:var(--text);font-size:15px;margin-top:5px}.activity{padding:4px 20px 12px}.activityrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activityrow:last-child{border-bottom:0}.acticon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface2);font-size:16px}.actcopy{flex:1;min-width:0}.actcopy b{font-size:12px;display:block;margin-bottom:4px}.actcopy small{color:var(--muted);font-size:11px}.amount{text-align:right;font-size:12px;font-weight:800}.amount small{display:block;font-size:10px;font-weight:600;color:var(--green);margin-top:5px}.sectionrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap}.table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:13px 20px;background:var(--surface2);font-weight:800}.table td{padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px}.table tr:last-child td{border-bottom:0}.property{display:flex;align-items:center;gap:10px}.propimg{width:42px;height:38px;border-radius:8px;background:linear-gradient(135deg,#b7d4c9,#e6e0d2);display:grid;place-items:center;font-size:19px}.property b{display:block;font-size:12px}.property small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:6px;background:var(--greenbg);color:var(--green);font-size:10px;font-weight:800}.status:before{content:'';width:5px;height:5px;background:currentColor;border-radius:50%}.status.warn{background:light-dark(#fff1dc,#4b3822);color:var(--orange)}.status.red{background:light-dark(#fde9e9,#4a282b);color:var(--red)}.tasklist{padding:5px 18px 15px}.task{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.taskmark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:light-dark(#fff1dc,#4b3822);color:var(--orange);flex-shrink:0}.taskbody{flex:1}.taskbody b{display:block;font-size:12px;margin:1px 0 5px}.taskbody small{color:var(--muted);font-size:10px}.taskright{font-size:10px;color:var(--muted);text-align:right}.bottomnav{display:none}.page{display:none}.page.active{display:block}.filters{display:flex;gap:9px;align-items:center}.filters select,.filters input{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:9px 11px}.documentgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:18px}.doccard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}.docicon{width:40px;height:40px;border-radius:10px;background:var(--greenbg);display:grid;place-items:center;color:var(--green);font-size:19px;margin-bottom:13px}.doccard h3{font-size:13px;margin:0 0 6px}.doccard p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 14px}.docmeta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.docmeta button{border:0;background:none;color:var(--green);font-weight:800}.uploadzone{margin:18px;border:1px dashed light-dark(#9bbdb2,#476c61);border-radius:12px;background:var(--surface2);text-align:center;padding:28px 15px}.uploadzone .upicon{font-size:25px;margin-bottom:8px}.uploadzone h3{margin:0 0 5px;font-size:14px}.uploadzone p{color:var(--muted);font-size:11px;margin:0 0 15px}.uploadzone input{display:none}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:20px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.field.full{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#08141bb0;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modalback.show{display:flex}.modal{width:min(520px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 70px #0003;overflow:hidden}.modalfoot{padding:16px 20px;display:flex;justify-content:flex-end;gap:9px;border-top:1px solid var(--line)}.toast{position:fixed;right:22px;bottom:22px;background:light-dark(#173a32,#d9f5ec);color:light-dark(#fff,#123c31);padding:13px 18px;border-radius:10px;box-shadow:0 10px 30px #0002;display:none;z-index:20;font-weight:700}.toast.show{display:block}.empty{padding:35px;text-align:center;color:var(--muted)}
 @media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}.content{padding:24px 20px}.topbar{padding:0 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gridmain,.sectionrow{grid-template-columns:1fr}.documentgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.layout{display:block}.sidebar{display:none}.topbar{height:62px;padding:0 15px}.search input{width:145px}.crumb{display:none}.content{padding:22px 14px 90px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:23px}.actions{width:100%}.actions .btn{flex:1;justify-content:center}.stats{gap:10px}.stat{padding:14px}.statnum{font-size:23px}.stathead{font-size:11px}.topright{gap:8px}.gridmain,.sectionrow{gap:13px}.documentgrid{grid-template-columns:1fr;padding:12px}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottomnav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center}.bottomnav button.active{color:var(--green)}.bottomnav span{font-size:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panelhead{padding:15px}.table th,.table td{padding:12px 14px}.filters{flex-wrap:wrap}.rent-summary{padding:0 15px 15px}.chartarea{padding:15px}.help{display:none}}
+@media(max-width:700px){.layout{display:block}.sidebar{display:none}.topbar{height:62px;padding:0 15px}.search input{width:145px}.crumb{display:none}.content{padding:22px 14px 90px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:23px}.actions{width:100%}.actions .btn{flex:1;justify-content:center}.stats{gap:10px}.stat{padding:14px}.statnum{font-size:23px}.stathead{font-size:11px}.topright{gap:8px}.gridmain,.sectionrow{gap:13px}.documentgrid{grid-template-columns:1fr;padding:12px}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottomnav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center}.bottomnav button.active{color:var(--green)}.bottomnav span{font-size:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panelhead{padding:15px}.table th,.table td{padding:12px 14px}.filters{flex-wrap:wrap}.rent-summary{padding:0 15px 15px}.chartarea{padding:15px}.help{display:none}.tenantOverviewCard}
 
 .loginback{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#102b2aee,#122c3df2),radial-gradient(circle at 15% 20%,#238b72,transparent 45%);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}.loginbox{width:min(980px,100%);display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 90px #0005}.loginhero{padding:42px;background:linear-gradient(145deg,#0f6658,#173c46);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:580px}.loginhero .brand{padding:0;color:#fff}.loginhero h1{font-size:35px;line-height:1.12;letter-spacing:-1.4px;margin:44px 0 15px}.loginhero p{color:#d2e9e4;line-height:1.7;max-width:360px}.loginpoints{display:grid;gap:13px;margin-top:28px}.loginpoints span{display:flex;gap:10px;align-items:center;color:#e0f3ed;font-size:13px}.loginform{padding:42px;display:flex;flex-direction:column;justify-content:center}.loginform h2{font-size:25px;margin:0 0 8px}.loginform .sub{color:var(--muted);margin:0 0 25px;line-height:1.5}.loginform .field{margin-bottom:15px}.loginform .btn{justify-content:center;width:100%;margin-top:5px}.demologins{margin-top:22px;padding:14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}.demologins b{font-size:12px}.demologins p{font-size:11px;color:var(--muted);margin:6px 0 11px}.rolebuttons{display:flex;gap:7px;flex-wrap:wrap}.rolebuttons button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:7px 9px;font-size:11px;font-weight:700}.loginerror{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.accountrole{font-size:10px;color:var(--muted);font-weight:700}.logoutbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700}@media(max-width:700px){.loginbox{grid-template-columns:1fr}.loginhero{display:none}.loginform{padding:28px 22px}.loginback{padding:12px}}
+/* Match the signup button to the child-window button. */
+.loginform #showSignup {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #167d69;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* Admin dashboard Layout design */
+#adminDashboard .adminWelcome { align-items: flex-start; }
+#adminDashboard .adminLiveBadge { border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+#adminDashboard .adminBalancedStats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#adminDashboard .adminMetricOrange { color: var(--orange); }
+#adminDashboard .adminBalancedGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+#adminDashboard .adminWidePanel { margin-bottom: 18px; }
+#adminDashboard .adminTableWrap { overflow-x: auto; }
+#adminDashboard .adminTable { width: 100%; border-collapse: collapse; min-width: 520px; }
+#adminDashboard .adminTable th { background: var(--surface2); color: var(--muted); text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 11px 14px; }
+#adminDashboard .adminTable td { border-top: 1px solid var(--line); padding: 12px 14px; vertical-align: middle; }
+#adminDashboard .adminTable td small { display: block; color: var(--muted); margin-top: 4px; }
+#adminDashboard .adminTable .adminPreviewButton { border: 0; background: none; color: var(--green); font-weight: 700; white-space: nowrap; }
+#adminDashboard .adminMaintenanceList { padding: 0 18px; }
+#adminDashboard .adminMaintenanceItem { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+#adminDashboard .adminMaintenanceItem:last-child { border-bottom: 0; }
+#adminDashboard .adminMaintenanceCopy b { display: block; margin-bottom: 5px; }
+#adminDashboard .adminMaintenanceCopy small { color: var(--muted); }
+@media (max-width: 1050px) { #adminDashboard .adminBalancedGrid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { #adminDashboard .adminBalancedStats { grid-template-columns: repeat(2, minmax(0, 1fr)); } #adminDashboard .adminWelcome { flex-direction: column; } #adminDashboard .adminMaintenanceItem { align-items: flex-start; } }
+#tenantDashboard .tenantOverviewCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+#tenantDashboard .tenantOverviewCardBody {
+  min-height: 130px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+#tenantDashboard .tenantOverviewCardBody p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  #tenantDashboard .tenantOverviewCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #tenantDashboard .tenantOverviewCards {
+    grid-template-columns: 1fr;
+  }
+}
+.maintenanceStatusSelect {
+  padding: 9px 32px 9px 12px;
+  border: 1px solid #38505b;
+  border-radius: 999px;
+  background: #1b2a34;
+  color: #eaf1f4;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.maintenanceActionButton {
+  padding: 9px 14px;
+  border: 1px solid #2d7569;
+  border-radius: 10px;
+  background: #123e38;
+  color: #43d9b5;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.maintenanceActionButton:hover {
+  background: #1a5148;
+}
+
+.maintenanceStatusSelect:focus-visible,
+.maintenanceActionButton:focus-visible {
+  outline: 2px solid #38d6b0;
+  outline-offset: 2px;
+}
+
 </style></head>
-<body><div class="loginback" id="loginback"><div class="loginbox"><section class="loginhero"><div><div class="brand"><div class="brandmark">⌂</div><div>rentflow<small>PROPERTY MANAGER</small></div></div><h1>Your properties.<br>One clear view.</h1><p>Manage rentals, keep documents organized, track maintenance and stay on top of payments from one workspace.</p><div class="loginpoints"><span>✓ Portfolio and lease visibility</span><span>✓ Rent and maintenance tracking</span><span>✓ Tenant evidence and legal records</span></div></div><div style="font-size:11px;color:#b9d9d1">RENTFLOW · DEMO ACCESS</div></section><section class="loginform"><h2>Welcome back</h2><p class="sub">Sign in to your RentFlow workspace.</p><form id="loginForm" onsubmit="loginDemo(event)"><div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username" required></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required></div><button class="btn primary" type="submit">Sign in →</button><div class="loginerror" id="loginError" role="alert"></div></form><div class="demologins"><b>Try a demo account</b><p>These sample credentials work only in this local prototype.</p><div class="rolebuttons"><button type="button" onclick="fillDemo('admin')">Admin</button><button type="button" onclick="fillDemo('owner')">Property owner</button><button type="button" onclick="fillDemo('tenant')">Tenant</button></div><p style="margin-bottom:0">Password for all demo users: <strong>RentFlow123!</strong></p></div><p style="font-size:10px;color:var(--muted);line-height:1.5;margin-top:18px">Prototype only: authentication is simulated in your browser. Do not use real passwords or sensitive information.</p></section></div></div><div class="app"><div class="layout"><aside class="sidebar"><div class="brand"><div class="brandmark">⌂</div><div>rentflow<small>PROPERTY MANAGER</small></div></div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-page="overview"><span class="ico">▦</span>Overview</button><button data-page="properties"><span class="ico">⌂</span>Properties</button><button data-page="tenants"><span class="ico">♙</span>Tenants & leases</button><button data-page="payments"><span class="ico">＄</span>Payments <span class="count">3</span></button><button data-page="maintenance"><span class="ico">⌁</span>Maintenance <span class="count">4</span></button></nav></div><div><div class="navlabel">RECORDS & ADMIN</div><nav class="nav"><button data-page="documents"><span class="ico">▤</span>Tenant documents</button><button data-page="legal"><span class="ico">⚖</span>Legal documents</button><button data-page="reports"><span class="ico">▥</span>Reports</button></nav></div><div class="sidebottom"><div class="help"><strong>Need a hand?</strong><p>Explore tips to manage your portfolio more efficiently.</p><button onclick="notify('Help center opened in this demo.')">Visit help center ↗</button></div><nav class="nav" style="margin-top:15px"><button onclick="notify('Settings are available in the full product.')"><span class="ico">⚙</span>Settings</button></nav></div></aside><main class="main"><header class="topbar"><div class="crumb">Workspace　/　<b id="crumbtitle">Overview</b></div><div class="topright"><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search anything…" oninput="globalSearch()"></div><button class="iconbtn" onclick="notify('You’re all caught up!')">♧<i class="dot"></i></button><div><div class="avatar" id="accountAvatar" title="Account">JM</div><div class="accountrole" id="accountRole">ADMIN</div></div><button class="logoutbtn" onclick="logoutDemo()">Sign out</button></div></header><div class="content">
-<section class="page active" id="page-overview"><div class="heading"><div><h1>Good morning, Jordan 👋</h1><p>Here’s what’s happening with your properties today.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">↧ Export report</button><button class="btn primary" onclick="openModal('property')">＋ Add property</button></div></div><div class="stats"><div class="stat"><div class="stathead">Total properties <span class="staticon">⌂</span></div><div class="statnum" id="statProperties">24</div><div class="trend">↗ 2 added <span>this quarter</span></div></div><div class="stat"><div class="stathead">Occupied units <span class="staticon">♙</span></div><div class="statnum">21 <span style="font-size:14px;color:var(--muted);font-weight:600">/ 24</span></div><div class="trend">87.5% <span>occupancy rate</span></div></div><div class="stat"><div class="stathead">Collected this month <span class="staticon">＄</span></div><div class="statnum">$28,450</div><div class="trend">↗ 8.2% <span>vs. last month</span></div></div><div class="stat"><div class="stathead">Open maintenance <span class="staticon">⌁</span></div><div class="statnum">4</div><div class="trend" style="color:var(--orange)">2 need attention <span>today</span></div></div></div><div class="gridmain"><div class="panel"><div class="panelhead"><div><h2>Revenue overview</h2><p>Rent collected vs. outstanding payments</p></div><select aria-label="Revenue period" onchange="notify('Revenue period changed to '+this.value+'.')" style="border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px;border-radius:7px"><option>Last 6 months</option><option>Last 12 months</option><option>This year</option></select></div><div class="chartarea"><div class="charttop"><div class="charttotal">$28,450 <small>↑ 8.2%</small></div><div class="legend"><span><i></i>Collected</span><span><i class="second"></i>Outstanding</span></div></div><div class="bars" aria-label="Revenue chart"><div class="barpair"><div class="bar" style="height:58%"></div><div class="bar pale" style="height:20%"></div></div><div class="barpair"><div class="bar" style="height:67%"></div><div class="bar pale" style="height:17%"></div></div><div class="barpair"><div class="bar" style="height:54%"></div><div class="bar pale" style="height:28%"></div></div><div class="barpair"><div class="bar" style="height:77%"></div><div class="bar pale" style="height:16%"></div></div><div class="barpair"><div class="bar" style="height:70%"></div><div class="bar pale" style="height:22%"></div></div><div class="barpair"><div class="bar" style="height:91%"></div><div class="bar pale" style="height:14%"></div></div></div><div class="months"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div></div><div class="rent-summary"><div>Collected<b>$28,450</b></div><div>Outstanding<b>$3,200</b></div><div>Collection rate<b>89.9%</b></div></div></div><div class="panel"><div class="panelhead"><div><h2>Recent activity</h2><p>Latest updates across your portfolio</p></div><button class="plainlink" onclick="notify('Showing the latest activity.')">View all</button></div><div class="activity"><div class="activityrow"><div class="acticon">＄</div><div class="actcopy"><b>Rent payment received</b><small>Olivia Chen · Unit 204</small></div><div class="amount">+$1,850<small>Today, 9:42 AM</small></div></div><div class="activityrow"><div class="acticon">▤</div><div class="actcopy"><b>Lease document uploaded</b><small>Marcus Reed · Unit 3B</small></div><div class="amount"><small>Today, 8:16 AM</small></div></div><div class="activityrow"><div class="acticon">⌁</div><div class="actcopy"><b>New maintenance request</b><small>Maple Court · Unit 12</small></div><div class="amount"><small>Yesterday</small></div></div><div class="activityrow"><div class="acticon">✓</div><div class="actcopy"><b>Inspection completed</b><small>Parkview Residences</small></div><div class="amount"><small>Oct 10</small></div></div></div></div></div><div class="sectionrow"><div class="panel"><div class="panelhead"><div><h2>Property portfolio</h2><p>Quick view of your managed properties</p></div><button class="plainlink" onclick="showPage('properties')">All properties →</button></div><div class="tablewrap"><table class="table searchable"><thead><tr><th>Property</th><th>Units</th><th>Monthly rent</th><th>Occupancy</th><th>Status</th></tr></thead><tbody><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Maple Court</b><small>Toronto, ON</small></div></div></td><td>12</td><td>$18,600</td><td>92%</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Parkview Residences</b><small>Mississauga, ON</small></div></div></td><td>8</td><td>$12,400</td><td>88%</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Cedar Lane Homes</b><small>Brampton, ON</small></div></div></td><td>4</td><td>$6,200</td><td>75%</td><td><span class="status warn">1 vacant</span></td></tr></tbody></table></div></div><div class="panel"><div class="panelhead"><div><h2>Upcoming tasks</h2><p>Items that need your attention</p></div><button class="plainlink" onclick="showPage('maintenance')">View all →</button></div><div class="tasklist"><div class="task"><div class="taskmark">⌁</div><div class="taskbody"><b>Kitchen faucet leak</b><small>Maple Court · Unit 12</small></div><div class="taskright"><span class="status red">Urgent</span><br><br>Due today</div></div><div class="task"><div class="taskmark">▤</div><div class="taskbody"><b>Lease renewal</b><small>Olivia Chen · Unit 204</small></div><div class="taskright">Oct 18</div></div><div class="task"><div class="taskmark">＄</div><div class="taskbody"><b>Rent payment follow-up</b><small>Cedar Lane · Unit 2</small></div><div class="taskright"><span class="status warn">Pending</span></div></div></div></div></div></section>
+<body><div class="loginback" id="loginback"><div class="loginbox"><section class="loginhero"><div><div class="brand"><div class="brandmark">⌂</div><div>rentflow<small>PROPERTY MANAGER</small></div></div><h1>Your properties.<br>One clear view.</h1><p>Manage rentals, keep documents organized, track maintenance and stay on top of payments from one workspace.</p><div class="loginpoints"><span>✓ Portfolio and lease visibility</span><span>✓ Rent and maintenance tracking</span><span>✓ Tenant evidence and legal records</span></div></div><div style="font-size:11px;color:#b9d9d1">RENTFLOW · DEMO ACCESS</div></section><section class="loginform"><h2>Welcome back</h2><p class="sub">Sign in to your RentFlow workspace.</p><form id="loginForm"><div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username" required></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required></div><button class="btn primary" type="submit">Sign in →</button><div class="loginerror" id="loginError" role="alert"></div></form><button type="button" id="showSignup">Create an account</button><form id="signupForm" hidden>
+
+  <h2>Create an account</h2>
+
+  <label for="signupFirstName">First name</label>
+  <input id="signupFirstName" name="firstName" required>
+
+  <label for="signupLastName">Last name</label>
+  <input id="signupLastName" name="lastName" required>
+
+  <label for="signupEmail">Email address</label>
+  <input id="signupEmail" name="email" type="email" required>
+
+  <label for="signupRole">Account type</label>
+  <select id="signupRole" name="role" required>
+    <option value="TENANT">Tenant</option>
+    <option value="OWNER">Property owner</option>
+  </select>
+
+  <label for="signupPassword">Password</label>
+  <input id="signupPassword" name="password" type="password"
+         minlength="12" maxlength="72" required>
+
+  <label for="confirmPassword">Confirm password</label>
+  <input id="confirmPassword" name="confirmPassword" type="password"
+         minlength="12" maxlength="72" required>
+
+  <button type="submit">Create account</button>
+  <button type="button" id="backToLogin">Back to sign in</button>
+</form><div class="demologins"><b>Try a demo account</b><p>These sample credentials work only in this local prototype.</p><div class="rolebuttons"><button type="button" onclick="fillDemo('admin')">Admin</button><button type="button" onclick="fillDemo('owner')">Property owner</button><button type="button" onclick="fillDemo('tenant')">Tenant</button></div><p style="margin-bottom:0">Password for all demo users: <strong>RentFlow123!</strong></p></div><p style="font-size:10px;color:var(--muted);line-height:1.5;margin-top:18px">Prototype only: authentication is simulated in your browser. Do not use real passwords or sensitive information.</p></section></div></div><div class="app"><div class="layout"><aside class="sidebar"><div class="brand"><div class="brandmark">⌂</div><div>rentflow<small>PROPERTY MANAGER</small></div></div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-page="overview"><span class="ico">▦</span>Overview</button><button data-page="properties"><span class="ico">⌂</span>Properties</button><button data-page="tenants"><span class="ico">♙</span>Tenants & leases</button><button data-page="payments"><span class="ico">＄</span>Payments <span class="count">3</span></button><button data-page="maintenance"><span class="ico">⌁</span>Maintenance <span class="count">4</span></button></nav></div><div><div class="navlabel">RECORDS & ADMIN</div><nav class="nav"><button data-page="documents"><span class="ico">▤</span>Tenant documents</button><button data-page="legal"><span class="ico">⚖</span>Legal documents</button><button data-page="reports"><span class="ico">▥</span>Reports</button><!---- naming by proper title--> <button data-page="profile"><span class="ico">♙</span>My profile</button></nav></div><div class="sidebottom"><div class="help"><strong>Need a hand?</strong><p>Explore tips to manage your portfolio more efficiently.</p><button onclick="notify('Help center opened in this demo.')">Visit help center ↗</button></div><nav class="nav" style="margin-top:15px"><button onclick="notify('Settings are available in the full product.')"><span class="ico">⚙</span>Settings</button></nav></div></aside><main class="main"><header class="topbar"><div class="crumb">Workspace　/　<b id="crumbtitle">Overview</b></div><div class="topright"><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search anything…" oninput="globalSearch()"></div><button class="iconbtn" onclick="notify('You’re all caught up!')">♧<i class="dot"></i></button><div><div class="avatar" id="accountAvatar" title="Account">JM</div><div class="accountrole" id="accountRole">ADMIN</div></div><button class="logoutbtn" onclick="logoutDemo()">Sign out</button></div></header><div class="content">
+<section class="page active" id="page-overview"><div id="ownerDashboard"><div class="heading"><div><h1>Good morning, Jordan 👋</h1><p>Here’s what’s happening with your properties today.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">↧ Export report</button><button class="btn primary" onclick="openModal('property')">＋ Add property</button></div></div><div class="stats"><div class="stat"><div class="stathead">Total properties <span class="staticon">⌂</span></div><div class="statnum" id="statProperties">24</div><div class="trend">↗ 2 added <span>this quarter</span></div></div><div class="stat"><div class="stathead">Occupied units <span class="staticon">♙</span></div><div class="statnum">21 <span style="font-size:14px;color:var(--muted);font-weight:600">/ 24</span></div><div class="trend">87.5% <span>occupancy rate</span></div></div><div class="stat"><div class="stathead">Collected this month <span class="staticon">＄</span></div><div class="statnum">$28,450</div><div class="trend">↗ 8.2% <span>vs. last month</span></div></div><div class="stat"><div class="stathead">Open maintenance <span class="staticon">⌁</span></div><div class="statnum">4</div><div class="trend" style="color:var(--orange)">2 need attention <span>today</span></div></div></div><div class="gridmain"><div class="panel"><div class="panelhead"><div><h2>Revenue overview</h2><p>Rent collected vs. outstanding payments</p></div><select aria-label="Revenue period" onchange="notify('Revenue period changed to '+this.value+'.')" style="border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px;border-radius:7px"><option>Last 6 months</option><option>Last 12 months</option><option>This year</option></select></div><div class="chartarea"><div class="charttop"><div class="charttotal">$28,450 <small>↑ 8.2%</small></div><div class="legend"><span><i></i>Collected</span><span><i class="second"></i>Outstanding</span></div></div><div class="bars" aria-label="Revenue chart"><div class="barpair"><div class="bar" style="height:58%"></div><div class="bar pale" style="height:20%"></div></div><div class="barpair"><div class="bar" style="height:67%"></div><div class="bar pale" style="height:17%"></div></div><div class="barpair"><div class="bar" style="height:54%"></div><div class="bar pale" style="height:28%"></div></div><div class="barpair"><div class="bar" style="height:77%"></div><div class="bar pale" style="height:16%"></div></div><div class="barpair"><div class="bar" style="height:70%"></div><div class="bar pale" style="height:22%"></div></div><div class="barpair"><div class="bar" style="height:91%"></div><div class="bar pale" style="height:14%"></div></div></div><div class="months"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div></div><div class="rent-summary"><div>Collected<b>$28,450</b></div><div>Outstanding<b>$3,200</b></div><div>Collection rate<b>89.9%</b></div></div></div><div class="panel"><div class="panelhead"><div><h2>Recent activity</h2><p>Latest updates across your portfolio</p></div><button class="plainlink" onclick="notify('Showing the latest activity.')">View all</button></div><div class="activity"><div class="activityrow"><div class="acticon">＄</div><div class="actcopy"><b>Rent payment received</b><small>Olivia Chen · Unit 204</small></div><div class="amount">+$1,850<small>Today, 9:42 AM</small></div></div><div class="activityrow"><div class="acticon">▤</div><div class="actcopy"><b>Lease document uploaded</b><small>Marcus Reed · Unit 3B</small></div><div class="amount"><small>Today, 8:16 AM</small></div></div><div class="activityrow"><div class="acticon">⌁</div><div class="actcopy"><b>New maintenance request</b><small>Maple Court · Unit 12</small></div><div class="amount"><small>Yesterday</small></div></div><div class="activityrow"><div class="acticon">✓</div><div class="actcopy"><b>Inspection completed</b><small>Parkview Residences</small></div><div class="amount"><small>Oct 10</small></div></div></div></div></div><div class="sectionrow"><div class="panel"><div class="panelhead"><div><h2>Property portfolio</h2><p>Quick view of your managed properties</p></div><button class="plainlink" onclick="showPage('properties')">All properties →</button></div><div class="tablewrap"><table class="table searchable"><thead><tr><th>Property</th><th>Units</th><th>Monthly rent</th><th>Occupancy</th><th>Status</th></tr></thead><tbody><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Maple Court</b><small>Toronto, ON</small></div></div></td><td>12</td><td>$18,600</td><td>92%</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Parkview Residences</b><small>Mississauga, ON</small></div></div></td><td>8</td><td>$12,400</td><td>88%</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Cedar Lane Homes</b><small>Brampton, ON</small></div></div></td><td>4</td><td>$6,200</td><td>75%</td><td><span class="status warn">1 vacant</span></td></tr></tbody></table></div></div><div class="panel"><div class="panelhead"><div><h2>Upcoming tasks</h2><p>Items that need your attention</p></div><button class="plainlink" onclick="showPage('maintenance')">View all →</button></div><div class="tasklist"><div class="task"><div class="taskmark">⌁</div><div class="taskbody"><b>Kitchen faucet leak</b><small>Maple Court · Unit 12</small></div><div class="taskright"><span class="status red">Urgent</span><br><br>Due today</div></div><div class="task"><div class="taskmark">▤</div><div class="taskbody"><b>Lease renewal</b><small>Olivia Chen · Unit 204</small></div><div class="taskright">Oct 18</div></div><div class="task"><div class="taskmark">＄</div><div class="taskbody"><b>Rent payment follow-up</b><small>Cedar Lane · Unit 2</small></div><div class="taskright"><span class="status warn">Pending</span></div></div></div></div></div></div>
+  <div class="panel" id="ownerMaintenanceOverviewPanel" hidden>
+  <div class="panelhead">
+    <div><h2>Maintenance requests</h2><p>Recent requests for your properties</p></div>
+    <button class="plainlink" onclick="showPage('maintenance')">View all →</button>
+  </div>
+  <div id="ownerMaintenanceOverviewList" class="tasklist">
+    <p>Loading requests…</p>
+  </div>
+</div>
+<div id="adminDashboard" hidden>
+  <div class="heading adminWelcome">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p>Manage RentFlow users, properties, documents, and service activity.</p>
+    </div>
+    <span class="adminLiveBadge">Live account data</span>
+  </div>
+
+  <div class="stats adminBalancedStats">
+    <div class="stat">
+      <div class="stathead">Total users</div>
+      <div class="statnum" id="adminUserTotal">Loading…</div>
+      <div class="trend">Across all roles</div>
+    </div>
+    <div class="stat">
+      <div class="stathead">Properties</div>
+      <div class="statnum" id="adminPropertyTotal">Loading…</div>
+      <div class="trend">Portfolio wide</div>
+    </div>
+    <div class="stat">
+      <div class="stathead">Documents to review</div>
+      <div class="statnum adminMetricOrange" id="adminPendingDocumentTotal">Loading…</div>
+      <div class="trend">Awaiting admin review</div>
+    </div>
+    <div class="stat">
+      <div class="stathead">Open maintenance</div>
+      <div class="statnum" id="adminOpenMaintenanceTotal">Loading…</div>
+      <div class="trend" id="adminUrgentMaintenanceTotal">Across all properties</div>
+    </div>
+  </div>
+
+  <div class="adminBalancedGrid">
+    <section class="panel">
+      <div class="panelhead">
+        <h2>User management</h2>
+        <button class="plainlink" type="button" onclick="showPage('tenants')">View all →</button>
+      </div>
+      <button type="button" class="btn primary" onclick="openModal('vendor')">
+  Invite vendor
+</button>
+      <div class="adminTableWrap">
+        <table class="adminTable">
+          <thead><tr><th>User</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody id="adminUsersTableBody"><tr><td colspan="3">Loading users…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead">
+        <h2>Property oversight</h2>
+        <button class="plainlink" type="button" onclick="showPage('properties')">View all →</button>
+      </div>
+      <!-- vendor invitation form -->
+      <form id="vendorInviteForm" onsubmit="submitVendorInvitation(event)"hidden>
+  <h3>Invite a vendor</h3>
+
+  <label>
+    Contact name
+    <input name="contactName" type="text" required>
+  </label>
+
+  <label>
+    Company name
+    <input name="companyName" type="text" required>
+  </label>
+
+  <label>
+    Email
+    <input name="email" type="email" required>
+  </label>
+
+  <label>
+    Phone number, including country code
+    <input name="phone" type="tel" placeholder="+14155550123" required>
+  </label>
+
+  <label>
+    Services, separated by commas
+    <input name="serviceCategories" type="text" placeholder="Plumbing, Electrical" required>
+  </label>
+
+  <label>
+    Cities served, separated by commas
+    <input name="serviceCities" type="text" placeholder="Columbus, Dayton" required>
+  </label>
+
+  <button type="submit">Send vendor invitation</button>
+  <p id="vendorInviteMessage" aria-live="polite"></p>
+</form>
+      <div class="adminTableWrap">
+        <table class="adminTable">
+          <thead><tr><th>Property</th><th>Location</th><th>Status</th></tr></thead>
+          <tbody id="adminPropertiesTableBody"><tr><td colspan="3">Loading properties…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel adminWidePanel">
+    <div class="panelhead">
+      <h2>Documents to review</h2>
+      <button class="plainlink" type="button" onclick="showPage('documents')">Open review queue →</button>
+    </div>
+    <div class="adminTableWrap">
+      <table class="adminTable">
+        <thead><tr><th>Document</th><th>Uploaded by</th><th>Submitted</th><th>Review</th><th>Action</th></tr></thead>
+        <tbody id="adminPendingDocuments"><tr><td colspan="5">Loading documents…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel adminWidePanel" id="adminMaintenanceOverviewPanel" hidden>
+    <div class="panelhead">
+      <h2>Recent maintenance requests</h2>
+      <button class="plainlink" type="button" onclick="showPage('maintenance')">Manage all →</button>
+    </div>
+    <div id="adminMaintenanceOverviewList" class="adminMaintenanceList">
+      <p>Loading requests…</p>
+    </div>
+  </section>
+
+  <template id="previousAdminOverview"><!-- new code for admin dashboard layout-->
+ <div id="adminDashboard" hidden>
+  <div class="heading">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p>Manage RentFlow users, properties, documents, and service activity.</p>
+    </div>
+  </div>
+
+  <div class="stats adminTaskMetrics">
+    <div class="stat">
+      <div class="stathead">User management</div>
+      <div class="statnum" id="adminUserTotal">Loading…</div>
+      <div class="trend">Total accounts</div>
+    </div>
+
+    <div class="stat">
+      <div class="stathead">Property oversight</div>
+      <div class="statnum" id="adminPropertyTotal">Loading…</div>
+      <div class="trend">Total properties</div>
+    </div>
+
+    <div class="stat">
+      <div class="stathead">Documents to review</div>
+      <div class="statnum" id="adminPendingDocumentTotal">Loading…</div>
+      <div class="trend">Awaiting review</div>
+    </div>
+  </div>
+
+  <div class="gridmain">
+    <section class="panel">
+      <div class="panelhead">
+        <div>
+          <h2>Documents to review</h2>
+          <p>Pending documents stored in S3</p>
+        </div>
+      </div>
+      <div id="adminPendingDocuments" class="tasklist">
+        <p>Loading documents…</p>
+      </div>
+    </section>
+
+    <div class="panel" id="adminMaintenanceOverviewPanel" hidden>
+      <div class="panelhead">
+        <div>
+          <h2>Maintenance follow-up</h2>
+          <p>Recent requests across all properties</p>
+        </div>
+        <button class="plainlink" onclick="showPage('maintenance')">
+          Manage all →
+        </button>
+      </div>
+      <div id="adminMaintenanceOverviewList" class="tasklist">
+        <p>Loading requests…</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sectionrow">
+    <section class="panel">
+      <div class="panelhead">
+        <div>
+          <h2>User management</h2>
+          <p>Recently added accounts</p>
+        </div>
+      </div>
+      <div id="adminUsersRecent" class="tasklist">
+        <p>Loading users…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead">
+        <div>
+          <h2>Property oversight</h2>
+          <p>Recently added properties</p>
+        </div>
+      </div>
+      <div id="adminPropertiesRecent" class="tasklist">
+        <p>Loading properties…</p>
+      </div>
+    </section>
+  </div>
+
+  <template id="oldAdminCards">
+    <div class="stats">
+      <div class="stat">
+        <div class="stathead">User management</div>
+        <p>Review and manage account access.</p>
+      </div>
+      <div class="stat">
+        <div class="stathead">Property oversight</div>
+        <p>View properties across RentFlow.</p>
+      </div>
+      <div class="stat">
+        <div class="stathead">Document review</div>
+        <p>Access documents according to your permissions.</p>
+      </div>
+    </div>
+  </template>
+</div>
+
+<div id="adminDashboard" hidden>
+  <div class="heading">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p>Manage RentFlow users, properties, documents, and service activity.</p>
+    </div>
+  </div>
+  <div class="stats">
+<!--new code for admin overview panel-->
+<div class="stat">
+  <div class="stathead">User management</div>
+  <p><strong id="adminUserTotal">Loading…</strong> accounts</p>
+  <div id="adminUsersRecent" class="tasklist"></div>
+</div>
+
+<div class="stat">
+  <div class="stathead">Property oversight</div>
+  <p><strong id="adminPropertyTotal">Loading…</strong> properties</p>
+  <div id="adminPropertiesRecent" class="tasklist"></div>
+</div>
+
+<div class="stat">
+  <div class="stathead">Document review</div>
+  <p><strong id="adminPendingDocumentTotal">Loading…</strong> pending review</p>
+  <div id="adminPendingDocuments" class="tasklist"></div>
+</div>
+</div>
+</div>
+
+<!--old code for admin overview panel
+  <div class="stats">
+    <div class="stat">
+      <div class="stathead">User management</div>
+      <p>Review and manage account access.</p>
+    </div>
+    <div class="stat">
+      <div class="stathead">Property oversight</div>
+      <p>View properties across RentFlow.</p>
+    </div>
+    <div class="stat">
+      <div class="stathead">Document review</div>
+      <p>Access documents according to your permissions.</p>
+    </div>
+  </div>
+</div>
+end of admin overview panel -->
+<div class="panel" id="adminMaintenanceOverviewPanel" hidden>
+  <div class="panelhead">
+    <div><h2>Maintenance requests</h2><p>Recent requests across all properties</p></div>
+    <button class="plainlink" onclick="showPage('maintenance')">Manage all →</button>
+  </div>
+  <div id="adminMaintenanceOverviewList" class="tasklist">
+    <p>Loading requests…</p>
+  </div>
+</div>
+  </template>
+</div>
+<!-- tenant dashboard layout-->
+<div id="tenantDashboard" hidden>
+  <div class="heading">
+    <div>
+      <h1>My tenant dashboard</h1>
+      <p>Your rental information and account activity.</p>
+    </div>
+  </div>
+
+  <div class="tenantOverviewCards">
+    <section class="panel">
+      <div class="panelhead"><h2>My lease</h2></div>
+      <div class="tenantOverviewCardBody">
+        <p>View your lease information and signed documents.</p>
+        <button class="plainlink" type="button" onclick="showPage('legal')">
+          View lease documents →
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead"><h2>Payments</h2></div>
+      <div class="tenantOverviewCardBody">
+        <p>Review your rent payment information and history.</p>
+        <button class="plainlink" type="button" onclick="showPage('payments')">
+          View payments →
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead"><h2>My documents</h2></div>
+      <div class="tenantOverviewCardBody">
+        <p>Open files saved to your tenant profile.</p>
+        <button class="plainlink" type="button" onclick="showPage('documents')">
+          Open documents →
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" id="maintenanceOverviewPanel">
+    <div class="panelhead">
+      <div>
+        <h2>Maintenance requests</h2>
+        <p>Recent requests for your account</p>
+      </div>
+      <button class="plainlink" type="button" onclick="showPage('maintenance')">
+        View all →
+      </button>
+    </div>
+    <div id="maintenanceOverviewList" class="tasklist">
+      <p>Loading requests…</p>
+    </div>
+  </section>
+</div>
+<template id="previousTenantDashboard">
+<div id="tenantDashboard" hidden>
+  <div class="heading">
+    <div>
+      <h1>My tenant dashboard</h1>
+      <p>Your rental information and account activity.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stathead">My lease</div>
+      <p>View your lease information and documents.</p>
+    </div>
+    <div class="stat" id="maintenanceOverviewPanel">
+  <div class="stathead">Maintenance Request</div>
+  <div id="maintenanceOverviewList">
+    <p>Loading requests…</p>
+  </div>
+</div>
+    <div class="stat">
+      <div class="stathead">Payments</div>
+      <p>Review your rent payment information.</p>
+    </div>
+          
+  </div>
+</div></template></section>
 <section class="page" id="page-properties"><div class="heading"><div><h1>Properties</h1><p>Manage buildings, units, occupancy and rental income.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">↧ Export</button><button class="btn primary" onclick="openModal('property')">＋ Add property</button></div></div><div class="panel"><div class="panelhead"><h2>All properties</h2><div class="filters"><input id="propertyFilter" placeholder="Search properties…" oninput="filterRows('propertyFilter','propertyTable')"><select onchange="filterStatus(this,'propertyTable')"><option value="">All statuses</option><option>Active</option><option>Vacant</option></select></div></div><div class="tablewrap"><table class="table" id="propertyTable"><thead><tr><th>Property</th><th>Units</th><th>Monthly rent</th><th>Occupancy</th><th>Manager</th><th>Status</th></tr></thead><tbody><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Maple Court</b><small>Toronto, ON</small></div></div></td><td>12</td><td>$18,600</td><td>92%</td><td>Jordan Miles</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Parkview Residences</b><small>Mississauga, ON</small></div></div></td><td>8</td><td>$12,400</td><td>88%</td><td>Jordan Miles</td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="propimg">⌂</div><div><b>Cedar Lane Homes</b><small>Brampton, ON</small></div></div></td><td>4</td><td>$6,200</td><td>75%</td><td>Alex Morgan</td><td><span class="status warn">Vacant unit</span></td></tr></tbody></table></div></div></section>
 <section class="page" id="page-tenants"><div class="heading"><div><h1>Tenants & leases</h1><p>Tenant contacts, lease dates, and rental agreements in one place.</p></div><button class="btn primary" onclick="openModal('tenant')">＋ Add tenant</button></div><div class="panel"><div class="panelhead"><h2>Tenant directory</h2><input placeholder="Search tenants…" oninput="filterRowsInput(this,'tenantTable')" style="border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px;border-radius:8px"></div><div class="tablewrap"><table class="table" id="tenantTable"><thead><tr><th>Tenant</th><th>Property / Unit</th><th>Lease ends</th><th>Monthly rent</th><th>Documents</th><th>Status</th></tr></thead><tbody><tr><td><div class="property"><div class="avatar">OC</div><div><b>Olivia Chen</b><small>olivia.chen@email.com</small></div></div></td><td>Maple Court · 204</td><td>Oct 31, 2026</td><td>$1,850</td><td><button class="plainlink" onclick="showPage('documents')">4 files</button></td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="avatar">MR</div><div><b>Marcus Reed</b><small>marcus.reed@email.com</small></div></div></td><td>Parkview · 3B</td><td>Feb 28, 2027</td><td>$2,100</td><td><button class="plainlink" onclick="showPage('documents')">6 files</button></td><td><span class="status">Active</span></td></tr><tr><td><div class="property"><div class="avatar">SP</div><div><b>Sofia Patel</b><small>sofia.patel@email.com</small></div></div></td><td>Cedar Lane · 2</td><td>Dec 31, 2026</td><td>$1,550</td><td><button class="plainlink" onclick="showPage('documents')">3 files</button></td><td><span class="status warn">Payment due</span></td></tr></tbody></table></div></div></section>
 <section class="page" id="page-payments"><div class="heading"><div><h1>Payments</h1><p>Track rent collection, outstanding balances and payment history.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">↧ Export ledger</button><button class="btn primary" onclick="openModal('payment')">＋ Record payment</button></div></div><div class="stats"><div class="stat"><div class="stathead">Collected this month <span class="staticon">＄</span></div><div class="statnum">$28,450</div><div class="trend">89.9% <span>of expected rent</span></div></div><div class="stat"><div class="stathead">Outstanding <span class="staticon">◷</span></div><div class="statnum">$3,200</div><div class="trend" style="color:var(--orange)">3 payments <span>pending</span></div></div><div class="stat"><div class="stathead">Overdue <span class="staticon">!</span></div><div class="statnum">$1,550</div><div class="trend" style="color:var(--red)">1 account <span>overdue</span></div></div><div class="stat"><div class="stathead">Next due date <span class="staticon">▦</span></div><div class="statnum">Nov 01</div><div class="trend"><span>Next rent cycle</span></div></div></div><div class="panel"><div class="panelhead"><h2>Payment ledger</h2><div class="filters"><input placeholder="Search payments…" oninput="filterRowsInput(this,'paymentTable')"><select onchange="filterStatus(this,'paymentTable')"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Overdue</option></select></div></div><div class="tablewrap"><table class="table" id="paymentTable"><thead><tr><th>Tenant</th><th>Property / Unit</th><th>Due date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody><tr><td>Olivia Chen</td><td>Maple Court · 204</td><td>Oct 01, 2026</td><td>$1,850</td><td>Bank transfer</td><td><span class="status">Paid</span></td></tr><tr><td>Marcus Reed</td><td>Parkview · 3B</td><td>Oct 01, 2026</td><td>$2,100</td><td>Pre-authorized</td><td><span class="status">Paid</span></td></tr><tr><td>Sofia Patel</td><td>Cedar Lane · 2</td><td>Oct 01, 2026</td><td>$1,550</td><td>Not received</td><td><span class="status red">Overdue</span></td></tr><tr><td>Daniel Brooks</td><td>Maple Court · 108</td><td>Oct 15, 2026</td><td>$1,700</td><td>Bank transfer</td><td><span class="status warn">Pending</span></td></tr></tbody></table></div></div><p style="font-size:11px;color:var(--muted);margin-top:12px">Demo only: payment entries are sample records. No money is moved and no payment provider is connected.</p></section>
-<section class="page" id="page-maintenance"><div class="heading"><div><h1>Maintenance</h1><p>Manage tenant requests, assign vendors and monitor repair progress.</p></div><button class="btn primary" onclick="openModal('maintenance')">＋ New request</button></div><div class="stats"><div class="stat"><div class="stathead">Open requests <span class="staticon">⌁</span></div><div class="statnum">4</div><div class="trend">Across 3 properties</div></div><div class="stat"><div class="stathead">Urgent <span class="staticon">!</span></div><div class="statnum">1</div><div class="trend" style="color:var(--red)">Needs action today</div></div><div class="stat"><div class="stathead">In progress <span class="staticon">◷</span></div><div class="statnum">2</div><div class="trend">Vendor assigned</div></div><div class="stat"><div class="stathead">Resolved this month <span class="staticon">✓</span></div><div class="statnum">13</div><div class="trend">Avg. 1.8 days</div></div></div><div class="panel"><div class="panelhead"><h2>Maintenance requests</h2><div class="filters"><input placeholder="Search requests…" oninput="filterRowsInput(this,'maintenanceTable')"><select onchange="filterStatus(this,'maintenanceTable')"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></div></div><div class="tablewrap"><table class="table" id="maintenanceTable"><thead><tr><th>Request</th><th>Property / Unit</th><th>Priority</th><th>Assigned to</th><th>Created</th><th>Status</th></tr></thead><tbody><tr><td><b>Kitchen faucet leak</b><small style="display:block;color:var(--muted);margin-top:4px">Water / plumbing</small></td><td>Maple Court · 12</td><td><span class="status red">Urgent</span></td><td>City Plumbing Co.</td><td>Oct 11</td><td><span class="status warn">Open</span></td></tr><tr><td><b>Heating inspection</b><small style="display:block;color:var(--muted);margin-top:4px">HVAC</small></td><td>Parkview · 6A</td><td><span class="status warn">Medium</span></td><td>North HVAC</td><td>Oct 10</td><td><span class="status">In progress</span></td></tr><tr><td><b>Replace hallway light</b><small style="display:block;color:var(--muted);margin-top:4px">Electrical</small></td><td>Cedar Lane · 1</td><td><span class="status">Low</span></td><td>Unassigned</td><td>Oct 09</td><td><span class="status warn">Open</span></td></tr><tr><td><b>Bedroom window latch</b><small style="display:block;color:var(--muted);margin-top:4px">Doors / windows</small></td><td>Maple Court · 8</td><td><span class="status warn">Medium</span></td><td>HandyWorks</td><td>Oct 08</td><td><span class="status">In progress</span></td></tr></tbody></table></div></div></section>
+<section class="page" id="page-maintenance">
+  <div class="heading">
+    <div><h1>Maintenance</h1><p>View and manage maintenance requests for your account.</p></div>
+    <button class="btn primary" id="maintenanceCreateButton" onclick="openModal('maintenance')">＋ New request</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stathead">Open requests <span class="staticon">⌁</span></div><div class="statnum" id="maintenanceOpenCount">0</div><div class="trend" id="maintenanceScopeNote">Requests for your account</div></div>
+    <div class="stat"><div class="stathead">Urgent <span class="staticon">!</span></div><div class="statnum" id="maintenanceUrgentCount">0</div><div class="trend" style="color:var(--red)">Needs attention</div></div>
+    <div class="stat"><div class="stathead">In progress <span class="staticon">◷</span></div><div class="statnum" id="maintenanceProgressCount">0</div><div class="trend">Being worked on</div></div>
+    <div class="stat"><div class="stathead">Resolved <span class="staticon">✓</span></div><div class="statnum" id="maintenanceResolvedCount">0</div><div class="trend">Completed requests</div></div>
+  </div>
+  <div class="panel">
+    <div class="panelhead"><h2>Maintenance requests</h2><div class="filters"><input placeholder="Search requests…" oninput="filterRowsInput(this,'maintenanceTable')"><select onchange="filterMaintenanceStatus(this)"><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select></div></div>
+    <div class="tablewrap"><table class="table" id="maintenanceTable"><thead><th>Vendor estimates</th> <tr><th>Request</th><th>Property / Unit</th><th>Priority</th><th>Assigned to</th><th>Created</th><th>Status</th></tr></thead><tbody id="maintenanceTableBody"><tr><td colspan="6">Loading maintenance requests…</td></tr></tbody></table></div>
+  </div>
+</section>
 <section class="page" id="page-documents"><div class="heading"><div><h1>Tenant documents</h1><p>Securely organize renter evidence, screening records and lease-related files.</p></div><button class="btn primary" onclick="document.getElementById('tenantUpload').click()">＋ Upload document</button></div><div class="panel"><div class="panelhead"><h2>Renter document vault</h2><div class="filters"><input placeholder="Search documents…" oninput="filterCards(this,'tenantDocs')"><select onchange="filterDocCategory(this,'tenantDocs')"><option value="">All categories</option><option>Identity</option><option>Income</option><option>Lease</option><option>Inspection</option></select></div></div><div class="uploadzone" onclick="document.getElementById('tenantUpload').click()"><div class="upicon">⇧</div><h3>Drop files here or browse to upload</h3><p>PDF, DOCX, JPG or PNG · Demo stores filenames in this page only</p><button class="btn">Browse files</button><input type="file" id="tenantUpload" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="addFiles(this,'tenantDocs','tenant')"></div><div class="documentgrid" id="tenantDocs"><div class="doccard" data-category="Identity"><div class="docicon">▧</div><h3>Olivia Chen — Photo ID.pdf</h3><p>Identity verification · Olivia Chen</p><div class="docmeta"><span>1.2 MB · Oct 02, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Income"><div class="docicon">▤</div><h3>Marcus Reed — Proof of income.pdf</h3><p>Income evidence · Marcus Reed</p><div class="docmeta"><span>840 KB · Sep 28, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Lease"><div class="docicon">▧</div><h3>Olivia Chen — Signed lease.pdf</h3><p>Lease agreement · Maple Court / 204</p><div class="docmeta"><span>2.4 MB · Sep 15, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Inspection"><div class="docicon">▤</div><h3>Move-in inspection.pdf</h3><p>Condition report · Parkview / 3B</p><div class="docmeta"><span>1.8 MB · Sep 01, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Income"><div class="docicon">▤</div><h3>Tenant application.pdf</h3><p>Rental application · Sofia Patel</p><div class="docmeta"><span>720 KB · Aug 25, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Inspection"><div class="docicon">▧</div><h3>Repair photos — Unit 12.zip</h3><p>Maintenance evidence · Maple Court</p><div class="docmeta"><span>4.1 MB · Oct 11, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div></div></div><p style="font-size:11px;color:var(--muted);margin-top:12px">Privacy note: use role-based access, encryption, retention rules and an audit log in production. Avoid collecting more personal information than necessary.</p></section>
 <section class="page" id="page-legal"><div class="heading"><div><h1>Legal documents</h1><p>Keep signed agreements, notices, inspection records and legal correspondence organized.</p></div><button class="btn primary" onclick="document.getElementById('legalUpload').click()">＋ Add legal file</button></div><div class="panel"><div class="panelhead"><h2>Legal document repository</h2><div class="filters"><input placeholder="Search legal files…" oninput="filterCards(this,'legalDocs')"><select onchange="filterDocCategory(this,'legalDocs')"><option value="">All types</option><option>Lease agreement</option><option>Notice</option><option>Inspection report</option><option>Correspondence</option></select></div></div><div class="uploadzone" onclick="document.getElementById('legalUpload').click()"><div class="upicon">⚖</div><h3>Upload a legal document</h3><p>Store signed PDFs, notices, tribunal records and supporting evidence.</p><button class="btn">Choose legal files</button><input type="file" id="legalUpload" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="addFiles(this,'legalDocs','legal')"></div><div class="documentgrid" id="legalDocs"><div class="doccard" data-category="Lease agreement"><div class="docicon">⚖</div><h3>Residential tenancy agreement.pdf</h3><p>Signed agreement · Maple Court / Unit 204</p><div class="docmeta"><span>2.4 MB · Sep 15, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Notice"><div class="docicon">▤</div><h3>Rent reminder notice.pdf</h3><p>Payment correspondence · Cedar Lane / Unit 2</p><div class="docmeta"><span>320 KB · Oct 03, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Inspection report"><div class="docicon">▧</div><h3>Move-in condition report.pdf</h3><p>Inspection evidence · Parkview / Unit 3B</p><div class="docmeta"><span>1.8 MB · Sep 01, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div><div class="doccard" data-category="Correspondence"><div class="docicon">▤</div><h3>Legal correspondence.pdf</h3><p>Property-related correspondence · Maple Court</p><div class="docmeta"><span>580 KB · Aug 22, 2026</span><button onclick="notify('Sample file preview is not attached.')">View ↗</button></div></div></div></div><p style="font-size:11px;color:var(--muted);margin-top:12px">Configure legal holds, access permissions, version history and retention policies before storing real legal records.</p></section>
 <section class="page" id="page-reports"><div class="heading"><div><h1>Reports & insights</h1><p>Portfolio performance, collections and maintenance cost reporting.</p></div><button class="btn primary" onclick="exportCSV()">↧ Export sample report</button></div><div class="stats"><div class="stat"><div class="stathead">Annualized rent roll <span class="staticon">＄</span></div><div class="statnum">$446K</div><div class="trend">Across 24 properties</div></div><div class="stat"><div class="stathead">Occupancy <span class="staticon">⌂</span></div><div class="statnum">87.5%</div><div class="trend">21 occupied units</div></div><div class="stat"><div class="stathead">Collection rate <span class="staticon">✓</span></div><div class="statnum">89.9%</div><div class="trend">Current month</div></div><div class="stat"><div class="stathead">Maintenance spend <span class="staticon">⌁</span></div><div class="statnum">$2,840</div><div class="trend">This month</div></div></div><div class="panel"><div class="panelhead"><h2>Available reports</h2></div><div class="activity"><div class="activityrow"><div class="acticon">＄</div><div class="actcopy"><b>Rent collection report</b><small>Payments received, outstanding balances, and delinquencies</small></div><button class="btn" onclick="exportCSV()">Export CSV</button></div><div class="activityrow"><div class="acticon">⌂</div><div class="actcopy"><b>Property occupancy report</b><small>Units, vacancy, lease expiry and rental income by property</small></div><button class="btn" onclick="notify('Occupancy report prepared in demo.')">Generate</button></div><div class="activityrow"><div class="acticon">⌁</div><div class="actcopy"><b>Maintenance summary</b><small>Request status, vendor assignment, repair costs and turnaround</small></div><button class="btn" onclick="notify('Maintenance report prepared in demo.')">Generate</button></div></div></div></section>
+<!--inserting for profile -->
+<section class="page" id="page-profile">
+  <div class="heading">
+    <div>
+      <h1>My profile</h1>
+      <p>View your account information.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panelhead">
+      <h2>Account details</h2>
+    </div>
+
+    <div class="activity">
+      <div class="activityrow">
+        <div class="actcopy">
+          <div class="activityrow">
+  <div class="actcopy">
+    <b>First name</b>
+    <small id="profileFirstName">Loading…</small>
+  </div>
+</div>
+
+<div class="activityrow">
+  <div class="actcopy">
+    <b>Last name</b>
+    <small id="profileLastName">Loading…</small>
+  </div>
+</div>
+        </div>
+      </div>
+
+      <div class="activityrow">
+        <div class="actcopy">
+          <b>Email address</b>
+          <small id="profileEmail">Loading…</small>
+        </div>
+      </div>
+
+      <div class="activityrow">
+        <div class="actcopy">
+          <b>Account type</b>
+          <small id="profileRole">Loading…</small>
+        </div>
+      </div>
+    </div>
+    <button class="btn primary" id="editProfileButton" type="button">Edit profile</button>
+    <!-- profile editing form starts -->
+    <form id="profileForm">
+  <div class="field">
+    <label for="profilePhone">Contact number</label>
+    <input id="profilePhone" type="tel" maxlength="20" required>
+  </div>
+
+  <div class="field">
+    <label for="profileAddress">Address</label>
+    <textarea id="profileAddress" rows="3" maxlength="500" required></textarea>
+  </div>
+<div id="tenantProfileExtras" hidden>
+  <div class="field">
+    <label for="profileEmergencyName">Emergency contact name</label>
+    <input id="profileEmergencyName" type="text" maxlength="150">
+  </div>
+
+  <div class="field">
+    <label for="profileEmergencyPhone">Emergency contact phone</label>
+    <input id="profileEmergencyPhone" type="tel" maxlength="20">
+  </div>
+
+  <div class="field">
+    <label for="profileVehicleMake">Vehicle make</label>
+    <input id="profileVehicleMake" type="text" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="profileVehicleModel">Vehicle model</label>
+    <input id="profileVehicleModel" type="text" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="profileVehiclePlate">License plate</label>
+    <input id="profileVehiclePlate" type="text" maxlength="30">
+  </div>
+</div>
+  <p>
+    <strong>Aadhaar:</strong>
+    <span id="profileAadhaar">Loading…</span>
+  </p>
+
+  <button class="btn primary" type="submit">Save Changes</button>
+  <p id="profileMessage" role="status"></p>
+</form> <!-- add edit fields for contact number,address for profile editing -->
+  </div>
+</section>
+
 </div></main></div><nav class="bottomnav"><button class="active" data-page="overview"><span>▦</span>Overview</button><button data-page="properties"><span>⌂</span>Properties</button><button data-page="payments"><span>＄</span>Payments</button><button data-page="maintenance"><span>⌁</span>Repairs</button><button data-page="documents"><span>▤</span>Files</button></nav></div>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="panelhead"><h2 id="modalTitle">Add record</h2><button class="iconbtn" onclick="closeModal()">×</button></div><form id="recordForm" onsubmit="saveRecord(event)"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="submit" class="btn primary">Save record</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
+    const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const showSignupButton = document.getElementById("showSignup");
+const backToLoginButton = document.getElementById("backToLogin");
+const demoLogins = document.querySelector(".demologins");
+
+/* OLD LINE SIGNUP VERSION - kept for referene, not active :
+SignupButton.addEventListener("click", () => {
+  loginForm.hidden = true;
+  showSignupButton.hidden = true;
+  demoLogins.hidden = true;
+  signupForm.hidden = false;
+});*/
+
+// NEW CHILD WINDOW SIGNUP VERSION
+showSignupButton.addEventListener("click", () => {
+  const signupWindow = window.open(
+    "/signup.html",
+    "rentflowSignup",
+    "popup=yes,width=520,height=760,resizable=yes,scrollbars=yes"
+  );
+
+  if (!signupWindow) {
+    alert("The signup window was blocked. Allow pop-ups for this site and try again.");
+    return;
+  }
+
+  signupWindow.focus();
+});
+
+backToLoginButton.addEventListener("click", () => {
+  signupForm.hidden = true;
+  loginForm.hidden = false;
+  showSignupButton.hidden = false;
+  demoLogins.hidden = false;
+});
 
 const demoUsers={
  'admin@rentflow.demo':{password:'RentFlow123!',role:'admin',name:'Jordan Morgan',initials:'JM'},
  'owner@rentflow.demo':{password:'RentFlow123!',role:'owner',name:'Alex Owner',initials:'AO'},
  'tenant@rentflow.demo':{password:'RentFlow123!',role:'tenant',name:'Taylor Tenant',initials:'TT'}
 };
-const rolePermissions={
+/*const rolePermissions={
  admin:['overview','properties','tenants','payments','maintenance','documents','legal','reports'],
  owner:['overview','properties','tenants','payments','maintenance','documents','legal','reports'],
  tenant:['overview','payments','maintenance','documents','legal']
+};open their profile later*/
+const rolePermissions = {
+  admin: ['overview', 'properties', 'tenants', 'payments', 'maintenance', 'documents', 'legal', 'reports', 'profile'],
+  owner: ['overview', 'properties', 'tenants', 'payments', 'maintenance', 'documents', 'legal', 'reports', 'profile'],
+  tenant: ['overview', 'payments', 'maintenance', 'documents', 'legal', 'profile']
 };
+
 let currentDemoUser=null;
 function authenticateDemoUser(email,password){
  const normalizedEmail=String(email||'').trim().toLowerCase();
@@ -41,24 +695,893 @@ function authenticateDemoUser(email,password){
 }
 function canAccessPage(role,page){return Boolean(rolePermissions[role]&&rolePermissions[role].includes(page));}
 function fillDemo(role){const emails={admin:'admin@rentflow.demo',owner:'owner@rentflow.demo',tenant:'tenant@rentflow.demo'};document.getElementById('loginEmail').value=emails[role];document.getElementById('loginPassword').value='RentFlow123!';document.getElementById('loginError').textContent='';}
-function loginDemo(e){e.preventDefault();const email=document.getElementById('loginEmail').value;const password=document.getElementById('loginPassword').value;const result=authenticateDemoUser(email,password);if(!result.ok){document.getElementById('loginError').textContent='Email or password not recognized. Try one of the demo accounts below.';return;}currentDemoUser=result.user;document.getElementById('loginback').style.display='none';document.getElementById('accountAvatar').textContent=currentDemoUser.initials;document.getElementById('accountRole').textContent=currentDemoUser.role.toUpperCase();document.getElementById('accountAvatar').title=currentDemoUser.name;applyDemoRole(currentDemoUser.role);notify('Signed in as '+currentDemoUser.role+' demo.');}
-function logoutDemo(){currentDemoUser=null;document.getElementById('loginback').style.display='flex';document.getElementById('loginPassword').value='';document.getElementById('loginError').textContent='';document.querySelectorAll('.nav button[data-page]').forEach(b=>b.style.display='');document.querySelectorAll('.bottomnav button[data-page]').forEach(b=>b.style.display='');document.getElementById('accountRole').textContent='';}
-function applyDemoRole(role){document.querySelectorAll('.nav button[data-page],.bottomnav button[data-page]').forEach(b=>{b.style.display=canAccessPage(role,b.dataset.page)?'':'none'});if(role==='tenant'){document.querySelector('#page-overview .heading h1').textContent='Tenant portal';document.querySelector('#page-overview .heading p').textContent='Your rental, payments and maintenance at a glance.';}else{document.querySelector('#page-overview .heading h1').textContent='Good morning, '+currentDemoUser.name.split(' ')[0];document.querySelector('#page-overview .heading p').textContent='Here’s what’s happening across your property portfolio.';}showPage('overview');}
+async function loginDemo(event) {
+  event.preventDefault();
 
-const pageNames={overview:'Overview',properties:'Properties',tenants:'Tenants & leases',payments:'Payments',maintenance:'Maintenance',documents:'Tenant documents',legal:'Legal documents',reports:'Reports'};let activeModal='';let addedProperties=0;
-function showPage(name){if(currentDemoUser&&!canAccessPage(currentDemoUser.role,name)){notify('Your '+currentDemoUser.role+' account does not have access to this module.');return;}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumbtitle').textContent=pageNames[name]||name;window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const errorBox = document.getElementById("loginError");
+  errorBox.textContent = "";
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Invalid email or password.");
+    }
+
+    sessionStorage.setItem("rentflow_token", result.token);
+
+    const user = result.user;
+    const role = user.role.toLowerCase();
+    //const name = `${user.firstName} ${user.lastName}`.trim(); //
+    const name =
+  (user.name || `${user.firstName ?? ""} ${user.lastName ?? ""}`).trim(); // added on 8th dec use the full name for dashboard display//
+
+    currentDemoUser = {
+      email: user.email,
+      role,
+      name,
+      initials: name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase(),
+    };
+/* Fill the profile with the signed-in user’s details.*/
+const nameParts = currentDemoUser.name.trim().split(/\s+/);
+document.getElementById("profileFirstName").textContent =
+  nameParts.shift() ?? "";
+document.getElementById("profileLastName").textContent =
+  nameParts.join(" ");
+document.getElementById("profileEmail").textContent = currentDemoUser.email;
+document.getElementById("profileRole").textContent =
+  currentDemoUser.role.toUpperCase();
+
+    document.getElementById("loginback").style.display = "none";
+    document.getElementById("accountAvatar").textContent = currentDemoUser.initials;
+    document.getElementById("accountRole").textContent = role.toUpperCase();
+    document.getElementById("accountAvatar").title = name;
+
+    applyDemoRole(role);
+    notify(`Signed in as ${role}.`);
+  } catch (error) {
+    errorBox.textContent =
+      error instanceof Error ? error.message : "Unable to connect to the server.";
+  }
+}
+document.getElementById("loginForm").addEventListener("submit", loginDemo);//added 7th dec//
+window.loginDemo = loginDemo;
+function logoutDemo(){currentDemoUser=null;document.getElementById('loginback').style.display='flex';document.getElementById('loginPassword').value='';document.getElementById('loginError').textContent='';document.querySelectorAll('.nav button[data-page]').forEach(b=>b.style.display='');document.querySelectorAll('.bottomnav button[data-page]').forEach(b=>b.style.display='');document.getElementById('accountRole').textContent='';}
+/* added 9th dec to fetch maintanence reqeust in overview */
+async function loadMaintenanceOverview() {
+  const role = currentDemoUser?.role;
+  const listId =
+    role === "owner"
+      ? "ownerMaintenanceOverviewList"
+      : role === "admin"
+        ? "adminMaintenanceOverviewList"
+        : "maintenanceOverviewList";
+
+  const list = document.getElementById(listId);
+  const token = sessionStorage.getItem("rentflow_token");
+
+  if (!list || !token) return;
+
+  list.textContent = "Loading requests…";
+
+  try {
+    const response = await fetch("http://localhost:5000/api/maintenance", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not load maintenance requests.");
+    }
+
+    const requests = Array.isArray(result.requests) ? result.requests : [];
+
+    if (role === "admin") {
+      const openRequests = requests.filter(
+        request =>
+          String(request.status || "open")
+            .toLowerCase()
+            .replace(/\s+/g, "_") !== "resolved"
+      );
+
+      const urgentRequests = openRequests.filter(
+        request => String(request.priority || "").toLowerCase() === "urgent"
+      );
+
+      document.getElementById("adminOpenMaintenanceTotal").textContent =
+        openRequests.length;
+
+      document.getElementById("adminUrgentMaintenanceTotal").textContent =
+        urgentRequests.length
+          ? `${urgentRequests.length} urgent need attention`
+          : "Across all properties";
+    }
+
+    if (requests.length === 0) {
+      list.innerHTML = "<p>No maintenance requests yet.</p>";
+      return;
+    }
+
+    if (role === "admin") {
+      list.innerHTML = requests.slice(0, 5).map(request => {
+        const status = String(request.status || "open")
+          .toLowerCase()
+          .replace(/_/g, " ");
+        const statusClass = status === "open" ? "warn" : "";
+        const priority = String(request.priority || "medium");
+        const priorityClass =
+          priority.toLowerCase() === "urgent"
+            ? "red"
+            : priority.toLowerCase() === "medium"
+              ? "warn"
+              : "";
+
+        return `<div class="adminMaintenanceItem">
+          <div class="adminMaintenanceCopy">
+            <b>${esc(request.title)}</b>
+            <small>
+              ${esc(request.property_name || "Property")} ·
+              Unit ${esc(request.unit_number || "—")} ·
+              <span class="status ${priorityClass}">${esc(priority)}</span>
+            </small>
+          </div>
+          <span class="status ${statusClass}">${esc(status)}</span>
+        </div>`;
+      }).join("");
+    } else if (role === "tenant") {
+      list.innerHTML = requests.slice(0, 5).map(request => {
+        const status = String(request.status || "open");
+        const statusClass = status.toLowerCase() === "open" ? "warn" : "";
+        const priority = String(request.priority || "medium");
+        const priorityClass =
+          priority.toLowerCase() === "urgent" ? "red" : "";
+
+        return `<div class="task">
+          <div class="taskmark">⌁</div>
+          <div class="taskbody">
+            <b>${esc(request.title)}</b>
+            <small>
+              ${esc(request.property_name || "Your property")} ·
+              Unit ${esc(request.unit_number || "—")} ·
+              ${esc(priority)} priority
+            </small>
+          </div>
+          <div class="taskright">
+            <span class="status ${statusClass}">${esc(status)}</span>
+            ${priorityClass
+              ? `<span class="status ${priorityClass}">Urgent</span>`
+              : ""}
+          </div>
+        </div>`;
+      }).join("");
+    } else {
+      list.innerHTML = requests.slice(0, 5).map(request => `
+        <p><strong>${esc(request.title)}</strong><br>
+        <small>Unit ${esc(request.unit_number)} · ${esc(request.status)}</small></p>
+      `).join("");
+    }
+  } catch (error) {
+    list.textContent =
+      error instanceof Error
+        ? error.message
+        : "Could not load maintenance requests.";
+  }
+}
+/* added 8th dec to change the way the profile information is displayed*/
+function applyDemoRole(role) {
+  document
+    .querySelectorAll(".nav button[data-page], .bottomnav button[data-page]")
+    .forEach((button) => {
+      button.style.display = canAccessPage(role, button.dataset.page) ? "" : "none";
+    });
+
+  const ownerDashboard = document.getElementById("ownerDashboard");
+  const adminDashboard = document.getElementById("adminDashboard");
+  const tenantDashboard = document.getElementById("tenantDashboard");
+
+  ownerDashboard.hidden = role !== "owner";
+  adminDashboard.hidden = role !== "admin";
+  tenantDashboard.hidden = role !== "tenant";
+  document.getElementById("ownerMaintenanceOverviewPanel").hidden = role !== "owner";
+document.getElementById("adminMaintenanceOverviewPanel").hidden = role !== "admin";
+
+  if (role === "owner") {
+    const firstName = currentDemoUser.name.trim().split(/\s+/)[0] || "Owner";
+    ownerDashboard.querySelector(".heading h1").textContent =
+      `Good morning, ${firstName} 👋`;
+  }
+const firstName = currentDemoUser.name.trim().split(/\s+/)[0] || "there";
+
+ownerDashboard.querySelector(".heading h1").textContent =
+  `Good morning, ${firstName} 👋`;
+adminDashboard.querySelector(".heading h1").textContent =
+  `Good morning, ${firstName} 👋`;
+tenantDashboard.querySelector(".heading h1").textContent =
+  `Good morning, ${firstName} 👋`; // added on 8th dec to display first name in dasbboard//
+  showPage("overview");
+  if (role === "admin") loadAdminOverview();
+  loadMaintenanceOverview();
+}
+
+
+/* function applyDemoRole(role){document.querySelectorAll('.nav button[data-page],.bottomnav button[data-page]').forEach(b=>{b.style.display=canAccessPage(role,b.dataset.page)?'':'none'});if(role==='tenant'){document.querySelector('#page-overview .heading h1').textContent='Tenant portal';document.querySelector('#page-overview .heading p').textContent='Your rental, payments and maintenance at a glance.';}else{document.querySelector('#page-overview .heading h1').textContent='Good morning, '+currentDemoUser.name.split(' ')[0];document.querySelector('#page-overview .heading p').textContent='Here’s what’s happening across your property portfolio.';}showPage('overview');}*/
+/* code to fetch contact details and the last 4 digits of aadhar card */
+
+async function loadMyProfile() {
+  const token = sessionStorage.getItem("rentflow_token");
+  const profileMessage = document.getElementById("profileMessage");
+
+  if (!token) {
+    profileMessage.textContent = "Please sign in again to view your profile.";
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/profile", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Unable to load your profile.");
+    }
+
+    const user = result.user;
+
+   const nameParts = (user.name ?? "").trim().split(/\s+/);
+document.getElementById("profileFirstName").textContent =
+  nameParts.shift() ?? "";
+document.getElementById("profileLastName").textContent =
+  nameParts.join(" ");
+    document.getElementById("profileEmail").textContent = user.email ?? "";
+    document.getElementById("profileRole").textContent = user.role ?? "";
+    document.getElementById("profilePhone").value = user.phone ?? "";
+    document.getElementById("profileAddress").value = user.address ?? "";
+    const isTenant = String(user.role ?? "").toUpperCase() === "TENANT";
+document.getElementById("tenantProfileExtras").hidden = !isTenant;
+
+const emergencyContact = user.emergencyContact ?? {};
+const vehicleDetails = user.vehicleDetails ?? {};
+
+document.getElementById("profileEmergencyName").value =
+  emergencyContact.name ?? "";
+document.getElementById("profileEmergencyPhone").value =
+  emergencyContact.phone ?? "";
+document.getElementById("profileVehicleMake").value =
+  vehicleDetails.make ?? "";
+document.getElementById("profileVehicleModel").value =
+  vehicleDetails.model ?? "";
+document.getElementById("profileVehiclePlate").value =
+  vehicleDetails.licensePlate ?? "";
+
+    document.getElementById("profileAadhaar").textContent =
+      user.aadhaarLast4
+        ? `•••• •••• ${user.aadhaarLast4}`
+        : "Not collected";
+  } catch (error) {
+    profileMessage.textContent =
+      error instanceof Error ? error.message : "Unable to load your profile.";
+  }
+}
+
+document.querySelectorAll('[data-page="profile"]').forEach((button) => {
+  button.addEventListener("click", loadMyProfile);
+}); /* code ends here */
+
+<!-- code to update the signed in users details -->
+
+const profileEditForm = document.getElementById("profileForm");
+/* profile editing functioanlity */
+const editProfileButton = document.getElementById("editProfileButton");
+const profilePhoneInput = document.getElementById("profilePhone");
+const profileAddressInput = document.getElementById("profileAddress");
+const profileSaveButton = profileEditForm.querySelector(
+  'button[type="submit"]'
+);
+
+function setProfileEditing(enabled) {
+  profilePhoneInput.readOnly = !enabled;
+  profileAddressInput.readOnly = !enabled;
+  [
+  "profileEmergencyName",
+  "profileEmergencyPhone",
+  "profileVehicleMake",
+  "profileVehicleModel",
+  "profileVehiclePlate",
+].forEach((id) => {
+  document.getElementById(id).readOnly = !enabled;
+});
+  profileSaveButton.disabled = !enabled;
+  editProfileButton.hidden = enabled;
+}
+
+setProfileEditing(false);
+
+editProfileButton.addEventListener("click", () => {
+  setProfileEditing(true);
+  profilePhoneInput.focus();
+});
+
+profileEditForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const token = sessionStorage.getItem("rentflow_token");
+  const profileMessage = document.getElementById("profileMessage");
+  const phone = document.getElementById("profilePhone").value.trim();
+  const address = document.getElementById("profileAddress").value.trim();
+  const emergencyContact = {
+  name: document.getElementById("profileEmergencyName").value.trim(),
+  phone: document.getElementById("profileEmergencyPhone").value.trim(),
+};
+
+const vehicleDetails = {
+  make: document.getElementById("profileVehicleMake").value.trim(),
+  model: document.getElementById("profileVehicleModel").value.trim(),
+  licensePlate: document.getElementById("profileVehiclePlate").value.trim(),
+};
+
+  if (!token) {
+    profileMessage.textContent = "Please sign in again to save your profile.";
+    return;
+  }
+
+  profileMessage.textContent = "Saving…";
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/profile", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ phone, address, emergencyContact, vehicleDetails }),
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Unable to save your profile.");
+    }
+
+    document.getElementById("profilePhone").value = result.user.phone ?? "";
+    document.getElementById("profileAddress").value = result.user.address ?? "";
+    profileMessage.textContent = "Profile updated successfully.";
+    setProfileEditing(false);
+  } catch (error) {
+    profileMessage.textContent =
+      error instanceof Error ? error.message : "Unable to save your profile.";
+  }
+}); /* code ends here*/
+const pageNames={overview:'Overview',properties:'Properties',tenants:'Tenants & leases',payments:'Payments',maintenance:'Maintenance',documents:'Tenant documents',legal:'Legal documents',reports:'Reports',profile:'My profile'};let activeModal='';let addedProperties=0; <!--added proflie my profile line for proper naming-->
+function showPage(name){if(currentDemoUser&&!canAccessPage(currentDemoUser.role,name)){notify('Your '+currentDemoUser.role+' account does not have access to this module.');return;}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumbtitle').textContent=pageNames[name]||name;window.scrollTo({top:0,behavior:'smooth'});if(name==='maintenance')loadMaintenancePage();if(name==='overview')loadMaintenanceOverview();}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
-const fields={property:[['Property name','text','e.g. Willow Heights'],['Address','text','Street address'],['City','text','City'],['Number of units','number','e.g. 8'],['Monthly rent ($)','number','e.g. 12400'],['Property manager','text','Full name']],tenant:[['Tenant full name','text','Full name'],['Email address','email','tenant@email.com'],['Property / unit','text','e.g. Maple Court · 204'],['Monthly rent ($)','number','e.g. 1850'],['Lease start','date',''],['Lease end','date','']],payment:[['Tenant name','text','Full name'],['Property / unit','text','Property · Unit'],['Amount ($)','number','e.g. 1850'],['Payment date','date',''],['Payment method','select','Bank transfer|Credit card|Cash|Other'],['Status','select','Paid|Pending|Overdue']],maintenance:[['Request title','text','Describe the issue'],['Property / unit','text','Property · Unit'],['Category','select','Plumbing|Electrical|HVAC|Appliance|Other'],['Priority','select','Low|Medium|Urgent'],['Assigned vendor','text','Vendor or unassigned'],['Description','textarea','Details and access notes']]};
-function openModal(type){activeModal=type;const titles={property:'Add property',tenant:'Add tenant / lease',payment:'Record a payment',maintenance:'Create maintenance request'};document.getElementById('modalTitle').textContent=titles[type];const container=document.getElementById('formFields');container.innerHTML='';(fields[type]||[]).forEach((f,i)=>{const wrap=document.createElement('div');wrap.className='field'+(f[3]==='full'?' full':'');const label=document.createElement('label');label.textContent=f[0];const name=f[0].toLowerCase().replace(/[^a-z0-9]+/g,'_');label.htmlFor='f_'+i;let input;if(f[1]==='select'){input=document.createElement('select');f[2].split('|').forEach(v=>{const o=document.createElement('option');o.textContent=v;input.appendChild(o)})}else if(f[1]==='textarea'){input=document.createElement('textarea');input.placeholder=f[2]}else{input=document.createElement('input');input.type=f[1];input.placeholder=f[2];if(f[1]==='number')input.min='0'}input.id='f_'+i;input.name=name;input.required=true;wrap.append(label,input);container.appendChild(wrap)});document.getElementById('modalback').classList.add('show')}
+const fields={property:[['Property name','text','e.g. Willow Heights'],['Address','text','Street address'],['City','text','City'],['Number of units','number','e.g. 8'],['Monthly rent ($)','number','e.g. 12400'],['Property manager','text','Full name']],tenant:[['Tenant full name','text','Full name'],['Email address','email','tenant@email.com'],['Property / unit','text','e.g. Maple Court · 204'],['Monthly rent ($)','number','e.g. 1850'],['Lease start','date',''],['Lease end','date','']],payment:[['Tenant name','text','Full name'],['Property / unit','text','Property · Unit'],['Amount ($)','number','e.g. 1850'],['Payment date','date',''],['Payment method','select','Bank transfer|Credit card|Cash|Other'],['Status','select','Paid|Pending|Overdue']],maintenance:[['Request title','text','Describe the issue'],['Property / unit','text','Property · Unit'],['Category','select','Plumbing|Electrical|HVAC|Appliance|Other'],['Priority','select','Low|Medium|Urgent'], ['Contact number', 'tel', 'e.g. +1 412 555 0123'],['Assigned vendor','text','Vendor or unassigned'],['Description','textarea','Details and access notes']],
+vendor:[
+  ['Contact name','text','Full name'],
+  ['Company name','text','Business name'],
+  ['Email','email','vendor@email.com'],
+  ['Phone','tel','+14155550123'],
+  ['Service categories','text','Plumbing, Electrical','full'],
+  ['Service cities','text','Columbus, Dayton','full']
+]};
+function openModal(type){activeModal=type;const titles = {
+  property: "Add property",
+  tenant: "Add tenant / lease",
+  payment: "Record a payment",
+  maintenance: "Create maintenance request",
+  vendor: "Invite vendor"
+};document.getElementById('modalTitle').textContent=titles[type];const container=document.getElementById('formFields');container.innerHTML='';(fields[type]||[]).forEach((f,i)=>{const wrap=document.createElement('div');wrap.className='field'+(f[3]==='full'?' full':'');const label=document.createElement('label');label.textContent=f[0];const name=f[0].toLowerCase().replace(/[^a-z0-9]+/g,'_');label.htmlFor='f_'+i;let input;if(f[1]==='select'){input=document.createElement('select');f[2].split('|').forEach(v=>{const o=document.createElement('option');o.textContent=v;input.appendChild(o)})}else if(f[1]==='textarea'){input=document.createElement('textarea');input.placeholder=f[2]}else{input=document.createElement('input');input.type=f[1];input.placeholder=f[2];if(f[1]==='number')input.min='0'}input.id='f_'+i;input.name=name;input.required=true;wrap.append(label,input);container.appendChild(wrap)});document.getElementById('modalback').classList.add('show')}
 function closeModal(){document.getElementById('modalback').classList.remove('show')}
-function saveRecord(e){e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());if(activeModal==='property'){addedProperties++;document.getElementById('statProperties').textContent=24+addedProperties;const table=document.querySelector('#propertyTable tbody');if(table){const tr=document.createElement('tr');const name=data.property_name||'New property';tr.innerHTML=`<td><div class="property"><div class="propimg">⌂</div><div><b>${esc(name)}</b><small>${esc(data.city||'Location not set')}</small></div></div></td><td>${esc(data.number_of_units||'—')}</td><td>$${Number(data.monthly_rent_||0).toLocaleString()}</td><td>—</td><td>${esc(data.property_manager||'Unassigned')}</td><td><span class="status">Active</span></td>`;table.appendChild(tr)}}else if(activeModal==='tenant'){const table=document.querySelector('#tenantTable tbody');const tr=document.createElement('tr');tr.innerHTML=`<td><div class="property"><div class="avatar">${esc((data.tenant_full_name||'TN').split(' ').map(x=>x[0]).join('').slice(0,2))}</div><div><b>${esc(data.tenant_full_name)}</b><small>${esc(data.email_address)}</small></div></div></td><td>${esc(data.property_unit||'—')}</td><td>${esc(data.lease_end||'—')}</td><td>$${Number(data.monthly_rent_||0).toLocaleString()}</td><td>0 files</td><td><span class="status">Active</span></td>`;table.appendChild(tr)}else if(activeModal==='payment'){notify('Payment record added to this demo. No funds were moved.');}else if(activeModal==='maintenance'){const table=document.querySelector('#maintenanceTable tbody');const tr=document.createElement('tr');tr.innerHTML=`<td><b>${esc(data.request_title)}</b><small style="display:block;color:var(--muted);margin-top:4px">${esc(data.category)}</small></td><td>${esc(data.property_unit)}</td><td><span class="status ${data.priority==='Urgent'?'red':'warn'}">${esc(data.priority)}</span></td><td>${esc(data.assigned_vendor||'Unassigned')}</td><td>Today</td><td><span class="status warn">Open</span></td>`;table.appendChild(tr)}closeModal();e.target.reset();if(activeModal!=='payment')notify('Record added successfully in this demo.')}
+async function saveRecord(e){e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());if (activeModal === "vendor") {
+  const token = sessionStorage.getItem("rentflow_token");
+  const toList = value =>
+    String(value || "").split(",").map(item => item.trim()).filter(Boolean);
+
+  try {
+    const response = await fetch("http://localhost:5000/api/admin/vendors/invite", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        contactName: data.contact_name,
+        companyName: data.company_name,
+        email: data.email,
+        phone: data.phone,
+        serviceCategories: toList(data.service_categories),
+        serviceCities: toList(data.service_cities),
+      }),
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.message || "Could not send the vendor invitation.");
+    }
+
+    closeModal();
+    e.target.reset();
+    notify(result.message || "Vendor invitation sent.");
+  } catch (error) {
+    notify(error instanceof Error ? error.message : "Could not send the vendor invitation.");
+  }
+
+  return;
+}if(activeModal==='property'){addedProperties++;document.getElementById('statProperties').textContent=24+addedProperties;const table=document.querySelector('#propertyTable tbody');if(table){const tr=document.createElement('tr');const name=data.property_name||'New property';tr.innerHTML=`<td><div class="property"><div class="propimg">⌂</div><div><b>${esc(name)}</b><small>${esc(data.city||'Location not set')}</small></div></div></td><td>${esc(data.number_of_units||'—')}</td><td>$${Number(data.monthly_rent_||0).toLocaleString()}</td><td>—</td><td>${esc(data.property_manager||'Unassigned')}</td><td><span class="status">Active</span></td>`;table.appendChild(tr)}}else if(activeModal==='tenant'){const table=document.querySelector('#tenantTable tbody');const tr=document.createElement('tr');tr.innerHTML=`<td><div class="property"><div class="avatar">${esc((data.tenant_full_name||'TN').split(' ').map(x=>x[0]).join('').slice(0,2))}</div><div><b>${esc(data.tenant_full_name)}</b><small>${esc(data.email_address)}</small></div></div></td><td>${esc(data.property_unit||'—')}</td><td>${esc(data.lease_end||'—')}</td><td>$${Number(data.monthly_rent_||0).toLocaleString()}</td><td>0 files</td><td><span class="status">Active</span></td>`;table.appendChild(tr)}else if(activeModal==='payment'){notify('Payment record added to this demo. No funds were moved.');}else if(activeModal==='maintenance'){ const token = sessionStorage.getItem("rentflow_token");
+
+if (!token) {
+  notify("Please sign in again before submitting a maintenance request.");
+  return;
+}
+
+try {
+  const response = await fetch("http://localhost:5000/api/maintenance", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      request_title: data.request_title,
+        contact_phone: data.contact_number || "",
+      description: data.description || "",
+      category: data.category || "",
+      priority: data.priority || "Medium",
+    }),
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    notify(result.message || "Could not save the maintenance request.");
+    return;
+  }
+} catch (error) {
+  notify(
+    error instanceof Error
+      ? error.message
+      : "Could not connect to the server.",
+  );
+  return;
+}  const table=document.querySelector('#maintenanceTable tbody');const tr=document.createElement('tr');tr.innerHTML=`<td><b>${esc(data.request_title)}</b><small style="display:block;color:var(--muted);margin-top:4px">${esc(data.category)}</small></td><td>${esc(data.property_unit)}</td><td><span class="status ${data.priority==='Urgent'?'red':'warn'}">${esc(data.priority)}</span></td><td>${esc(data.assigned_vendor||'Unassigned')}</td><td>Today</td><td><span class="status warn">Open</span></td>`;table.appendChild(tr)}closeModal();e.target.reset();if(activeModal==='maintenance'){loadMaintenancePage();loadMaintenanceOverview();}
+if (activeModal === "maintenance") {
+notify("Maintenance request saved.");
+} else if (activeModal !== "payment") {
+  notify("Record added successfully in this demo.");
+}
+}
+async function loadMaintenancePage(){
+  const body=document.getElementById('maintenanceTableBody');
+  const token=sessionStorage.getItem('rentflow_token');
+  const role=currentDemoUser?.role;
+  const createButton=document.getElementById('maintenanceCreateButton');
+  if(createButton)createButton.style.display=(role==='tenant'||role==='owner')?'':'none';
+  if(!body||!token)return;
+  body.innerHTML='<tr><td colspan="7">Loading maintenance requests…</td></tr>';
+  try{
+    const response=await fetch('http://localhost:5000/api/maintenance',{headers:{Authorization:`Bearer ${token}`}});
+    const result=await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(result.message || "Could not load maintenance requests.");
+    const requests=Array.isArray(result.requests)?result.requests:[];
+    const normalizeStatus=value=>String(value||'open').toLowerCase().replace(/\s+/g,'_');
+    const count=status=>requests.filter(request=>normalizeStatus(request.status)===status).length;
+    document.getElementById('maintenanceOpenCount').textContent=count('open');
+    document.getElementById('maintenanceUrgentCount').textContent=requests.filter(request=>String(request.priority||'').toLowerCase()==='urgent'&&normalizeStatus(request.status)!=='resolved').length;
+    document.getElementById('maintenanceProgressCount').textContent=count('in_progress');
+    document.getElementById('maintenanceResolvedCount').textContent=count('resolved');
+    document.getElementById('maintenanceScopeNote').textContent=role==='admin'?'All properties':role==='owner'?'Your properties':'Your requests';
+    if(!requests.length){body.innerHTML='<tr><td colspan="7">No maintenance requests yet.</td></tr>';return;}
+    body.innerHTML=requests.map(request=>{
+      const status=normalizeStatus(request.status);
+      const label=status==='in_progress'?'In progress':status.replace(/_/g,' ').replace(/\b\w/g,char=>char.toUpperCase());
+      const priority=String(request.priority||'Medium');
+      const priorityClass=priority.toLowerCase()==='urgent'?'red':priority.toLowerCase()==='medium'?'warn':'';
+      const created=request.created_at?new Date(request.created_at).toLocaleDateString():'—';
+      const location=`${request.property_name||'Property'} · ${request.unit_number||'Unit'}`;
+      const statusCell=role==='admin'
+        ? `<select class="maintenanceStatusSelect" aria-label="Update status for ${esc(request.title)}" data-previous-status="${esc(status)}" onchange="updateMaintenanceStatus(this,'${esc(request.id)}')"><option value="open" ${status==='open'?'selected':''}>Open</option><option value="in_progress" ${status==='in_progress'?'selected':''}>In progress</option><option value="resolved" ${status==='resolved'?'selected':''}>Resolved</option></select>`
+        : `<span class="status ${status==='open'?'warn':''}">${esc(label)}</span>`;
+      return `
+  <tr data-status="${esc(status)}">
+    <td>
+      <b>${esc(request.title)}</b>
+      ${request.description
+        ? `<small style="display:block;color:var(--muted);margin-top:4px">${esc(request.description)}</small>`
+        : ""}
+    </td>
+    <td>${esc(location)}</td>
+    <td><span class="status ${priorityClass}">${esc(priority)}</span></td>
+    <td>${esc(request.assigned_to || "Unassigned")}</td>
+    <td>${esc(created)}</td>
+    <td>${statusCell}</td>
+    <td>
+      ${role === "admin" || role === "owner"
+        ? `<button class="maintenanceActionButton" type="button" onclick="loadVendorEstimates('${esc(request.id)}', this)">View estimates</button>`
+        : "—"}
+    </td>
+  </tr>`;
+    }).join('');
+    const statusFilter=document.querySelector('#page-maintenance .filters select');
+    if(statusFilter)filterMaintenanceStatus(statusFilter);
+  }catch(error){
+    body.innerHTML=`<tr><td colspan="7">${esc(error instanceof Error?error.message:'Could not load maintenance requests.')}</td></tr>`;
+  }
+}
+// Temporary function to preview vendor estimat files in new location (pop-up)
+async function previewVendorEstimateFile(fileId) {
+  const token = sessionStorage.getItem("rentflow_token");
+  const previewWindow = window.open("about:blank", "_blank");
+
+  if (!previewWindow) {
+    notify("Allow pop-ups to view the estimate image.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/maintenance/files/${encodeURIComponent(fileId)}/download-url`,
+      { headers: { Authorization: `Bearer ${token}` } },
+    );
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not open the estimate image.");
+    }
+
+    previewWindow.location.href = result.downloadUrl;
+  } catch (error) {
+    previewWindow.close();
+    notify(error instanceof Error ? error.message : "Could not open the estimate image.");
+  }
+}
+async function loadVendorEstimates(requestId, button) {
+  const token = sessionStorage.getItem("rentflow_token");
+  const requestRow = button.closest("tr");
+  const existingRow = requestRow.nextElementSibling;
+
+  if (existingRow?.dataset.estimatesFor === requestId) {
+    existingRow.remove();
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/maintenance/${encodeURIComponent(requestId)}/estimates`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not load vendor estimates.");
+    }
+
+    const estimates = Array.isArray(result.estimates) ? result.estimates : [];
+    const content = estimates.length
+      ? estimates.map(estimate => `
+          <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <b>${esc(estimate.company_name || estimate.contact_name || "Vendor")}</b>
+            <div>Total: ${esc(estimate.currency || "USD")} ${Number(estimate.total_amount || 0).toLocaleString()}</div>
+            <div>Status: ${esc(estimate.status || "submitted")}</div>
+            <div>${esc(estimate.scope_of_work || "No scope provided")}</div>
+          </div>
+        `).join("")
+      : "<p>No vendor estimates have been submitted for this request.</p>";
+
+    const detailsRow = document.createElement("tr");
+    detailsRow.dataset.estimatesFor = requestId;
+    detailsRow.innerHTML = `<td colspan="7">${content}</td>`;
+    requestRow.insertAdjacentElement("afterend", detailsRow);
+  } catch (error) {
+    notify(error instanceof Error ? error.message : "Could not load vendor estimates.");
+  } finally {
+    button.disabled = false;
+  }
+}
+function filterMaintenanceStatus(select){
+  const status=select.value;
+  document.querySelectorAll('#maintenanceTableBody tr[data-status]').forEach(row=>{
+    row.style.display=!status||row.dataset.status===status?'':'none';
+  });
+}
+
+async function updateMaintenanceStatus(select,requestId){
+  const token=sessionStorage.getItem('rentflow_token');
+  const previous=select.dataset.previousStatus||'open';
+  select.disabled=true;
+  try{
+    const response=await fetch(`http://localhost:5000/api/maintenance/${encodeURIComponent(requestId)}/status`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+      body:JSON.stringify({status:select.value}),
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.message||'Could not update request status.');
+    notify('Maintenance status updated.');
+    loadMaintenancePage();
+  }catch(error){
+    select.value=previous;
+    notify(error instanceof Error?error.message:'Could not update request status.');
+    select.disabled=false;
+  }
+}
+
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function filterRowsInput(input,id){const q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
 function filterRows(inputId,tableId){filterRowsInput(document.getElementById(inputId),tableId)}function filterStatus(sel,id){const q=sel.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=(!q||r.innerText.toLowerCase().includes(q))?'':'none')}
 function filterCards(input,id){const q=input.value.toLowerCase();document.querySelectorAll('#'+id+' .doccard').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')}
 function filterDocCategory(sel,id){const q=sel.value;document.querySelectorAll('#'+id+' .doccard').forEach(c=>c.style.display=(!q||c.dataset.category===q)?'':'none')}
-function addFiles(input,id,type){const list=document.getElementById(id);Array.from(input.files).forEach(file=>{const card=document.createElement('div');card.className='doccard';card.dataset.category=type==='legal'?'Correspondence':'Identity';const size=file.size>1048576?(file.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(file.size/1024))+' KB';card.innerHTML=`<div class="docicon">▤</div><h3>${esc(file.name)}</h3><p>${type==='legal'?'Legal document':'Tenant evidence'} · Newly selected</p><div class="docmeta"><span>${size} · Just now</span><button type="button" class="removefile">Remove</button></div>`;card.querySelector('button').onclick=()=>card.remove();list.prepend(card)});if(input.files.length)notify(input.files.length+' file name(s) added to this page. Files are not uploaded to a server.');input.value=''}
+async function addFiles(input, id, type) {
+  const list = document.getElementById(id);
+  const files = Array.from(input.files || []);
+  const token = sessionStorage.getItem("rentflow_token");
+
+  if (!list || files.length === 0) return;
+
+  if (!token) {
+    notify("Please sign in before uploading files.");
+    input.value = "";
+    return;
+  }
+
+  for (const file of files) {
+    try {
+      const linkResponse = await fetch(
+        "http://localhost:5000/api/documents/upload-url",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ contentType: file.type }),
+        },
+      );
+
+      const linkResult = await linkResponse.json().catch(() => ({}));
+
+      if (!linkResponse.ok) {
+        throw new Error(linkResult.message || "Could not prepare the upload.");
+      }
+
+      const uploadResponse = await fetch(linkResult.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+//if (!uploadResponse.ok) {
+  //throw new Error("S3 upload failed. Please try again.");//
+//}//
+             if (!uploadResponse.ok) {
+  const details = await uploadResponse.text();
+  console.error("S3 upload error:", uploadResponse.status, details);
+  throw new Error(
+    `S3 rejected the upload (HTTP ${uploadResponse.status}). Check the browser console.`,
+  );
+}
+
+const detailsResponse = await fetch(
+  "http://localhost:5000/api/documents",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      fileName: file.name,
+      storageKey: linkResult.objectKey,
+      mimeType: file.type,
+      documentType: type === "legal" ? "legal" : "tenant",
+    }),
+  },
+);
+
+const detailsResult = await detailsResponse.json().catch(() => ({}));
+
+if (!detailsResponse.ok) {
+  throw new Error(
+    detailsResult.message || "The file uploaded, but its details could not be saved.",
+  );
+} // S3 object key and file details to PostgreSQL after the S3 upload succeeds//
+      const size =
+        file.size > 1048576
+          ? `${(file.size / 1048576).toFixed(1)} MB`
+          : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+
+      const card = document.createElement("div");
+      card.className = "doccard";
+      card.dataset.category = type === "legal" ? "Correspondence" : "Identity";
+      card.dataset.objectKey = linkResult.objectKey;
+
+      card.innerHTML = `
+        <div class="docicon">▤</div>
+        <h3>${esc(file.name)}</h3>
+        <p>${type === "legal" ? "Legal document" : "Tenant evidence"} · Uploaded to S3</p>
+        <div class="docmeta">
+          <span>${size} · Just now</span>
+          <span>Uploaded</span>
+        </div>
+      `;
+//code for view button//
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.textContent = "View ↗";
+
+viewButton.addEventListener("click", async () => {
+  const previewWindow = window.open("about:blank", "_blank");
+
+  if (!previewWindow) {
+    notify("Allow pop-ups to open this document.");
+    return;
+  }
+
+  try {
+    const token = sessionStorage.getItem("rentflow_token");
+
+    const response = await fetch(
+      `http://localhost:5000/api/documents/${encodeURIComponent(detailsResult.document.id)}/download-url`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not open this document.");
+    }
+
+    previewWindow.location.href = result.downloadUrl;
+  } catch (error) {
+    previewWindow.close();
+    notify(error instanceof Error ? error.message : "Could not open this document.");
+  }
+});
+
+card.querySelector(".docmeta").append(viewButton);
+//code for prepending the card to the list after adding the view button//
+      list.prepend(card);
+    } catch (error) {
+      notify(
+        error instanceof Error
+          ? `${file.name}: ${error.message}`
+          : `Could not upload ${file.name}.`,
+      );
+    }
+  }
+
+  input.value = "";
+}
+// added the addfiles function and s3 connetion handling//
+//function addFiles(input,id,type){const list=document.getElementById(id);Array.from(input.files).forEach(file=>{const card=document.createElement('div');card.className='doccard';card.dataset.category=type==='legal'?'Correspondence':'Identity';const size=file.size>1048576?(file.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(file.size/1024))+' KB';card.innerHTML=`<div class="docicon">▤</div><h3>${esc(file.name)}</h3><p>${type==='legal'?'Legal document':'Tenant evidence'} · Newly selected</p><div class="docmeta"><span>${size} · Just now</span><button type="button" class="removefile">Remove</button></div>`;card.querySelector('button').onclick=()=>card.remove();list.prepend(card)});if(input.files.length)notify(input.files.length+' file name(s) added to this page. Files are not uploaded to a server.');input.value=''}//
 function globalSearch(){const q=document.getElementById('globalSearch').value.toLowerCase();if(!q)return;const active=document.querySelector('.page.active');if(active){active.querySelectorAll('tbody tr,.doccard').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?'':'none')}}
 function exportCSV(){const page=document.querySelector('.page.active');const table=page.querySelector('table');if(!table){notify('Open a table view to export its records.');return}const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>'"'+td.innerText.replace(/"/g,'""').replace(/\s+/g,' ').trim()+'"').join(','));const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rentflow-'+(document.querySelector('.page.active').id.replace('page-',''))+'.csv';a.click();URL.revokeObjectURL(url);notify('CSV export prepared.')}
-</script></body></html>
+
+document.getElementById("signupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const firstName = document.getElementById("signupFirstName").value.trim();
+  const lastName = document.getElementById("signupLastName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const role = document.getElementById("signupRole").value;
+   const password = document.getElementById("signupPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    alert("The passwords do not match.");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ firstName, lastName, email, role, phone,password}),
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not create the account.");
+    }
+
+    alert("Account created. You can now sign in.");
+    document.getElementById("signupForm").reset();
+    document.getElementById("backToLogin").click();
+  } catch (error) {
+    alert(error instanceof Error ? error.message : "Could not connect to the server.");
+  }
+});
+// Admin dashboard data and document preview actions.
+function formatAdminDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+async function previewAdminDocument(documentId) {
+  const token = sessionStorage.getItem("rentflow_token");
+  const previewWindow = window.open("about:blank", "_blank");
+  if (!previewWindow) {
+    notify("Allow pop-ups to preview this document.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`http://localhost:5000/api/documents/${encodeURIComponent(documentId)}/download-url`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || "Could not preview this document.");
+    previewWindow.location.href = result.downloadUrl;
+  } catch (error) {
+    previewWindow.close();
+    notify(error instanceof Error ? error.message : "Could not preview this document.");
+  }
+}
+
+async function loadAdminOverview() {
+  const token = sessionStorage.getItem("rentflow_token");
+  if (!token) return;
+
+  try {
+    const response = await fetch("http://localhost:5000/api/admin/overview", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || "Could not load admin overview.");
+
+    document.getElementById("adminUserTotal").textContent = result.users.total;
+    document.getElementById("adminPropertyTotal").textContent = result.properties.total;
+    document.getElementById("adminPendingDocumentTotal").textContent = result.documents.pendingTotal;
+
+    document.getElementById("adminUsersTableBody").innerHTML = result.users.recent.length
+      ? result.users.recent.map(user => `<tr>
+          <td><strong>${esc(user.name)}</strong><small>${esc(user.email)}</small></td>
+          <td>${esc(user.role)}</td>
+          <td><span class="status">${esc(user.status || "Active")}</span></td>
+        </tr>`).join("")
+      : '<tr><td colspan="3">No users found.</td></tr>';
+
+    document.getElementById("adminPropertiesTableBody").innerHTML = result.properties.recent.length
+      ? result.properties.recent.map(property => `<tr>
+          <td><strong>${esc(property.name)}</strong></td>
+          <td>${esc([property.city, property.province_state].filter(Boolean).join(", ") || "Location not set")}</td>
+          <td><span class="status">${esc(property.status || "Active")}</span></td>
+        </tr>`).join("")
+      : '<tr><td colspan="3">No properties found.</td></tr>';
+
+    document.getElementById("adminPendingDocuments").innerHTML = result.documents.pending.length
+      ? result.documents.pending.map(document => `<tr>
+          <td><strong>${esc(document.file_name)}</strong><small>${esc(document.category || "Document")}</small></td>
+          <td>${esc(document.uploaded_by || "Unknown")}</td>
+          <td>${esc(formatAdminDate(document.created_at))}</td>
+          <td><span class="status warn">Pending</span></td>
+          <td><button class="adminPreviewButton" type="button" onclick="previewAdminDocument('${esc(document.id)}')">Preview ↗</button></td>
+        </tr>`).join("")
+      : '<tr><td colspan="5">No documents pending review.</td></tr>';
+  } catch (error) {
+    console.error("Could not load admin overview:", error);
+    document.getElementById("adminUsersTableBody").innerHTML = '<tr><td colspan="3">Could not load admin details.</td></tr>';
+  }
+}
+// tenant overview layout design//
+
+
+</script>
+</body></html>
 

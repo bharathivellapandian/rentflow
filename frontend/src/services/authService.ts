@@ -1,6 +1,7 @@
 import type {
   LoginRequest,
-  LoginResponse
+  LoginResponse,
+  SignupRequest
 } from "../types/auth";
 
 import {
@@ -16,6 +17,17 @@ export async function login(
     {
       method: "POST",
       body: JSON.stringify(credentials),
+    }
+  );
+}
+export async function register(
+  details: SignupRequest
+): Promise<LoginResponse> {
+  return apiRequest<LoginResponse>(
+    "/auth/register",
+    {
+      method: "POST",
+      body: JSON.stringify(details),
     }
   );
 }

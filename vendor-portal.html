@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentFlow Vendor Portal</title>
+  <style>
+    .smsPreferenceLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.smsPreferenceLabel input {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 4px 0 0;
+}
+   :root {
+  color-scheme: dark;
+  --page: #101820;
+  --panel: #192630;
+  --panel-soft: #1d303b;
+  --border: #2b414c;
+  --text: #edf3f6;
+  --muted: #a7bbc5;
+  --teal: #35d3ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 48px 28px;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -1.5px;
+}
+
+section {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+#loginPanel {
+  max-width: 620px;
+  margin: 60px auto 0;
+}
+
+#loginPanel h2,
+.dashboard-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.dashboard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dashboard-head p,
+.empty-state p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #111d25;
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--teal);
+  outline: 2px solid rgb(53 211 174 / 18%);
+}
+
+button {
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #177d6b;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #20937d;
+}
+
+#message {
+  min-height: 24px;
+  color: var(--muted);
+}
+
+#requestsList {
+  padding-top: 20px;
+}
+
+.request {
+  margin: 16px 0 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel-soft);
+}
+
+.request h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.request p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  border: 1px dashed #3b5662;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 15px;
+  background: #123e38;
+  color: var(--teal);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.empty-state h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 28px 16px;
+  }
+
+  section {
+    padding: 22px;
+  }
+
+  .dashboard-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+  </style>
+</head>
+<body>
+<main>
+  <h1>RentFlow Vendor Portal</h1>
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <section id="loginPanel">
+    <h2>Vendor sign in</h2>
+    <form id="loginForm">
+      <label>Email
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+
+
+<section id="dashboard" hidden>
+  <div class="dashboard-head">
+    <div>
+      <span class="eyebrow">VENDOR WORKSPACE</span>
+      <h2>Your service requests</h2>
+      <p>Review offers, share your ETA, and submit estimates.</p>
+    </div>
+    <button id="logoutButton" type="button">Sign out</button>
+  </div>
+<form id="smsPreferenceForm">
+  <label class="smsPreferenceLabel">
+    <input id="vendorSmsOptIn" type="checkbox">
+    <span>
+      Send me SMS notifications about maintenance requests offered to me.
+      Message and data rates may apply. Reply STOP to opt out. This is optional.
+    </span>
+  </label>
+
+  <button type="submit">Save SMS preference</button>
+  <p id="smsPreferenceMessage" role="status" aria-live="polite"></p>
+</form>
+  <div id="requestsList"></div>
+</section>
+</main>
+
+<script>
+  const apiBase = "http://localhost:5000/api";
+  const tokenKey = "rentflow_vendor_token";
+  const loginPanel = document.getElementById("loginPanel");
+  const dashboard = document.getElementById("dashboard");
+  const message = document.getElementById("message");
+  const requestsList = document.getElementById("requestsList");
+
+  function showDashboard(show) {
+    loginPanel.hidden = show;
+    dashboard.hidden = !show;
+  }
+
+  async function loadRequests() {
+    const token = sessionStorage.getItem(tokenKey);
+    if (!token) {
+      showDashboard(false);
+      return;
+    }
+
+    showDashboard(true);
+    message.textContent = "Loading your requests…";
+    requestsList.replaceChildren();
+
+    try {
+      const response = await fetch(`${apiBase}/vendor/requests`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.message || "Could not load your requests.");
+      }
+
+      const requests = Array.isArray(result.requests) ? result.requests : [];
+      message.textContent = "";
+
+  if (requests.length === 0) {
+  requestsList.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">✓</div>
+      <h3>No requests yet</h3>
+      <p>New service offers assigned to you will appear here.</p>
+    </div>
+  `;
+  return;
+}
+
+      for (const request of requests) {
+        const card = document.createElement("article");
+        card.className = "request";
+
+        const title = document.createElement("h3");
+        title.textContent = request.title || "Service request";
+
+        const location = document.createElement("p");
+        location.textContent =
+          `${request.property_name || "Property"} · ${request.city || ""} · Unit ${request.unit_number || "—"}`;
+
+        const details = document.createElement("p");
+        details.textContent = request.description || "No additional details.";
+
+        const status = document.createElement("p");
+        status.className = "muted";
+        status.textContent =
+          `Priority: ${request.priority || "—"} · Offer: ${request.assignment_status}`;
+
+          // Append the request card to the list of requests //
+        card.append(title, location, details, status);
+
+if (request.assignment_status === "offered") {
+  const etaLabel = document.createElement("label");
+  etaLabel.textContent = "Estimated arrival";
+  const etaInput = document.createElement("input");
+  etaInput.type = "datetime-local";
+  etaLabel.appendChild(etaInput);
+
+  const responseLabel = document.createElement("label");
+  responseLabel.textContent = "Message (optional)";
+  const responseInput = document.createElement("input");
+  responseInput.type = "text";
+  responseInput.maxLength = 500;
+  responseLabel.appendChild(responseInput);
+
+  const acceptButton = document.createElement("button");
+  acceptButton.type = "button";
+  acceptButton.textContent = "Accept request";
+
+  const declineButton = document.createElement("button");
+  declineButton.type = "button";
+  declineButton.textContent = "Decline";
+
+  const actions = document.createElement("div");
+  actions.append(acceptButton, declineButton);
+
+  card.append(etaLabel, responseLabel, actions);
+
+  acceptButton.addEventListener("click", () =>
+    respondToRequest(request.assignment_id, "accepted", etaInput.value, responseInput.value),
+  );
+  declineButton.addEventListener("click", () =>
+    respondToRequest(request.assignment_id, "declined", "", responseInput.value),
+  );
+}
+        addEstimateForm(request, card);
+        requestsList.appendChild(card);
+      }
+    } catch (error) {
+      message.textContent =
+        error instanceof Error ? error.message : "Could not load your requests.";
+      if (message.textContent.includes("token") || message.textContent.includes("Authentication")) {
+        sessionStorage.removeItem(tokenKey);
+        showDashboard(false);
+      }
+    }
+  }
+// Respond to a vendor request (accept or decline)
+  async function respondToRequest(assignmentId, status, etaValue, responseText) {
+  const token = sessionStorage.getItem(tokenKey);
+  message.textContent = "Saving your response…";
+
+  try {
+    const etaAt = etaValue ? new Date(etaValue).toISOString() : null;
+    const result = await fetch(
+      `${apiBase}/vendor/requests/${assignmentId}/response`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status, etaAt, response: responseText }),
+      },
+    );
+
+    const data = await result.json().catch(() => ({}));
+    if (!result.ok) throw new Error(data.message || "Could not save your response.");
+
+    message.textContent = "Response saved.";
+    await loadRequests();
+  } catch (error) {
+    message.textContent =
+      error instanceof Error ? error.message : "Could not connect to RentFlow.";
+  }
+}
+// If the request has been accepted, show the estimate submission form //
+function addEstimateForm(request, card) {
+if (request.assignment_status === "accepted") {
+  const estimateForm = document.createElement("form");
+  estimateForm.innerHTML = `
+    <h4>Submit an estimate</h4>
+    <label>Total amount
+      <input name="totalAmount" type="number" min="0.01" step="0.01" required>
+    </label>
+    <label>Labor amount
+      <input name="laborAmount" type="number" min="0" step="0.01">
+    </label>
+    <label>Materials amount
+      <input name="materialsAmount" type="number" min="0" step="0.01">
+    </label>
+    <label>Work description
+      <textarea name="scopeOfWork" maxlength="4000" required></textarea>
+    </label>
+    <label>Exclusions
+      <textarea name="exclusions" maxlength="2000"></textarea>
+    </label>
+    <label>Proposed start
+      <input name="proposedStartAt" type="datetime-local">
+    </label>
+    <label>Estimated duration (hours)
+      <input name="estimatedDurationHours" type="number" min="1" step="1">
+    </label>
+    <label>Estimate image (JPEG, PNG, or WebP)
+  <input
+    name="estimateImage"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    required
+  >
+</label>
+    <label>Estimate valid until
+      <input name="validUntil" type="date">
+    </label>
+    <button type="submit">Submit estimate</button>
+  `;
+
+  estimateForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const token = sessionStorage.getItem(tokenKey);
+  const formData = new FormData(estimateForm);
+  const estimateImage = formData.get("estimateImage");
+  const payload = Object.fromEntries(formData.entries());
+
+  if (!(estimateImage instanceof File) || !estimateImage.size) {
+    message.textContent = "Choose an estimate image first.";
+    return;
+  }
+
+  if (payload.proposedStartAt) {
+    payload.proposedStartAt = new Date(payload.proposedStartAt).toISOString();
+  }
+
+  message.textContent = "Uploading estimate image…";
+
+  try {
+    const linkResponse = await fetch(
+      `${apiBase}/vendor/requests/${request.assignment_id}/estimate-upload-url`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ contentType: estimateImage.type }),
+      },
+    );
+
+    const uploadLink = await linkResponse.json().catch(() => ({}));
+    if (!linkResponse.ok) {
+      throw new Error(uploadLink.message || "Could not prepare the image upload.");
+    }
+
+    const uploadResponse = await fetch(uploadLink.uploadUrl, {
+      method: "PUT",
+      headers: { "Content-Type": estimateImage.type },
+      body: estimateImage,
+    });
+
+    if (!uploadResponse.ok) {
+      throw new Error("Could not upload the estimate image to S3.");
+    }
+
+    delete payload.estimateImage;
+    payload.estimateFile = {
+      fileName: estimateImage.name,
+      storageKey: uploadLink.objectKey,
+      mimeType: estimateImage.type,
+    };
+
+    message.textContent = "Saving estimate…";
+
+    const response = await fetch(
+      `${apiBase}/vendor/requests/${request.assignment_id}/estimates`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      },
+    );
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.message || "Could not submit the estimate.");
+    }
+
+    message.textContent = "Estimate and image submitted.";
+    estimateForm.reset();
+  } catch (error) {
+    message.textContent =
+      error instanceof Error ? error.message : "Could not submit the estimate.";
+  }
+}); // End of estimate form submit event listener // 
+
+  card.appendChild(estimateForm);
+}
+}
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    message.textContent = "Signing in…";
+
+    try {
+      const response = await fetch(`${apiBase}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.message || "Sign in failed.");
+      }
+      if (String(result.user?.role).toUpperCase() !== "VENDOR") {
+        throw new Error("This portal is for vendor accounts.");
+      }
+
+      sessionStorage.setItem(tokenKey, result.token);
+      await loadRequests();
+    } catch (error) {
+      message.textContent =
+        error instanceof Error ? error.message : "Could not connect to RentFlow.";
+    }
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", () => {
+    sessionStorage.removeItem(tokenKey);
+    requestsList.replaceChildren();
+    message.textContent = "Signed out.";
+    showDashboard(false);
+  });
+
+  if (sessionStorage.getItem(tokenKey)) loadRequests();
+</script>
+</body>
+</html>

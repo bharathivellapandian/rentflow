@@ -1,0 +1,171 @@
+<!-- Vendor setup page -->
+<!-- This page allows a vendor to set up their account by choosing a password after receiving an invitation -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up vendor account | RentFlow</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f7f8f5;
+      color: #172b2a;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      width: min(420px, calc(100% - 40px));
+      padding: 30px;
+      border: 1px solid #e4eae5;
+      border-radius: 16px;
+      background: #fff;
+    }
+    label { display: block; margin: 18px 0; font-weight: 650; }
+    input {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid #d8e2dc;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #176b5b;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .smsConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.smsConsent input {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.smsConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.smsConsent input {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 4px 0 0;
+  padding: 0;
+}
+    #message { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Set up your vendor account</h1>
+    <p>Choose a password to activate your RentFlow vendor account.</p>
+
+    <form id="setupForm">
+      <label>
+        Password
+        <input id="password" type="password" minlength="12" maxlength="128" required>
+      </label>
+      <label>
+        Confirm password
+        <input id="confirmPassword" type="password" minlength="12" maxlength="128" required>
+      </label>
+          </label>
+
+    <label class="smsConsent">
+      <input id="smsOptIn" type="checkbox">
+      <span>
+        I agree to receive RentFlow SMS notifications about maintenance requests
+        offered to me. Message and data rates may apply. Reply STOP to opt out.
+        This is optional.
+      </span>
+    </label>
+
+    
+      <button id="submitButton" type="submit">Activate account</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <a id="loginLink" href="./vendor-portal.html" hidden>Go to sign in</a>
+  </main>
+
+  <script>
+    const form = document.getElementById("setupForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+    const loginLink = document.getElementById("loginLink");
+    const token = new URLSearchParams(window.location.search).get("token");
+
+    if (!token) {
+      message.textContent = "This invitation link is missing its token.";
+      submitButton.disabled = true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        message.textContent = "The passwords do not match.";
+        return;
+      }
+
+      submitButton.disabled = true;
+      message.textContent = "Activating your account…";
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/vendor-invitations/accept",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+           body: JSON.stringify({
+  token,
+  password,
+  smsOptIn: document.getElementById("smsOptIn").checked,
+}),
+          },
+        );
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not activate the account.");
+        }
+
+        form.hidden = true;
+        message.textContent = result.message || "Account activated.";
+        loginLink.hidden = false;
+      } catch (error) {
+        message.textContent =
+          error instanceof Error ? error.message : "Could not connect to RentFlow.";
+        submitButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

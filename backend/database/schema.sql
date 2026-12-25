@@ -1,10 +1,16 @@
 -- RentFlow PostgreSQL starter schema
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
+CREATE SEQUENCE public.users_rf_id_seq START WITH 1;
+GRANT USAGE ON SEQUENCE public.users_rf_id_seq TO rentflow_app;
+
 CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  /*id UUID PRIMARY KEY DEFAULT gen_random_uuid(),change the primary key to email */
+  /*id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),*/ --changing the random id to RF sequence 
+  id TEXT NOT NULL UNIQUE DEFAULT ('RF' || nextval('public.users_rf_id_seq')::text),
   name VARCHAR(150) NOT NULL,
-  email VARCHAR(255) UNIQUE NOT NULL,
+  /*email VARCHAR(255) UNIQUE NOT NULL, set the email as primary key */
+  email VARCHAR(255) PRIMARY KEY,
   password_hash TEXT NOT NULL,
   role VARCHAR(30) NOT NULL CHECK (role IN ('admin','owner','tenant')),
   phone VARCHAR(30),
@@ -15,7 +21,8 @@ CREATE TABLE users (
 
 CREATE TABLE owners (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  /*user_id UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,*/
+  user_id TEXT UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   company_name VARCHAR(200),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -46,8 +53,10 @@ CREATE TABLE units (
 
 CREATE TABLE tenants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  /*user_id UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,*/-- change random to RF sequence
+  user_id TEXT UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   emergency_contact JSONB,
+  vehicle_details JSONB NOT NULL DEFAULT '{}'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -82,6 +91,7 @@ CREATE TABLE maintenance_requests (
   tenant_id UUID REFERENCES tenants(id),
   title VARCHAR(200) NOT NULL,
   description TEXT,
+  contact_phone VARCHAR(30),
   priority VARCHAR(20) DEFAULT 'medium',
   status VARCHAR(30) DEFAULT 'open',
   assigned_to VARCHAR(200),
@@ -100,13 +110,15 @@ CREATE TABLE documents (
   file_name VARCHAR(255) NOT NULL,
   storage_key TEXT NOT NULL,
   mime_type VARCHAR(100),
-  uploaded_by UUID NOT NULL REFERENCES users(id),
+  /*uploaded_by UUID NOT NULL REFERENCES users(id),*/ --change the random id to RF sequence
+  uploaded_by TEXT NOT NULL REFERENCES users(id),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE notifications (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  /*user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,*/
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   type VARCHAR(30) NOT NULL,
   title VARCHAR(200) NOT NULL,
   message TEXT NOT NULL,

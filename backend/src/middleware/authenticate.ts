@@ -8,7 +8,7 @@ import jwt from "jsonwebtoken";
 
 export interface JwtPayload {
   sub: string;
-  role: "ADMIN" | "OWNER" | "TENANT";
+  role: "ADMIN" | "OWNER" | "TENANT" | "VENDOR";
 }
 
 export interface AuthenticatedRequest extends Request {
